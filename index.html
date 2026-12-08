@@ -12,6 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="IAR Player">
   <link rel="apple-touch-icon" href="./iar-logo.png">
+
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     html,body{width:100%;min-height:100dvh;background:#0b0c10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#fff;overflow-x:hidden}
@@ -62,3 +63,243 @@
     @keyframes iarDotPulse{0%,100%{opacity:1}50%{opacity:.2}}
     @keyframes iarBarDance{0%{height:3px}100%{height:11px}}
   </style>
+</head>
+<body>
+
+<div id="iar-skin-deck">
+  <div class="iar-overlay-np">
+    <div class="iar-live-pill"><span class="iar-dot"></span> ON AIR • LIVE</div>
+    <div class="iar-np-sub">NOW PLAYING</div>
+    <div id="iar-np-title" class="iar-np-title">Connecting...</div>
+    <div id="iar-np-artist" class="iar-np-artist">Independent Artist Radio</div>
+    <div class="iar-eq-bars" id="iar-eq-bars">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+  <img id="iar-np-art" class="iar-overlay-art" alt="Album Cover">
+  <div class="iar-overlay-controls">
+    <button id="iar-vol-trigger" class="iar-vol-zone" type="button" title="Adjust volume">
+      <svg viewBox="0 0 64 36" width="50" height="28" aria-hidden="true">
+        <path d="M6 13 H14 L24 5 V31 L14 23 H6 Z" fill="#f0f4fa"/>
+        <g id="iar-mute-icon" style="display:none;" stroke="#ff4444" stroke-width="2.8" stroke-linecap="round">
+          <line x1="31" y1="12" x2="41" y2="24"/><line x1="41" y1="12" x2="31" y2="24"/>
+        </g>
+        <path id="w-1" d="M30 13 Q34 18 30 23" fill="none" stroke="#ff7700" stroke-width="2.8" stroke-linecap="round"/>
+        <path id="w-2" d="M36 10 Q42 18 36 26" fill="none" stroke="#ff5500" stroke-width="2.8" stroke-linecap="round"/>
+        <path id="w-3" d="M42 7 Q50 18 42 29" fill="none" stroke="#ff3300" stroke-width="2.8" stroke-linecap="round"/>
+        <path id="w-4" d="M48 4 Q58 18 48 32" fill="none" stroke="#ff1100" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <span id="iar-vol-label">50%</span>
+    </button>
+    <button id="iar-play-orb" class="iar-orb-zone" type="button" aria-label="Play or Pause">
+      <span id="iar-orb-icon">▶</span>
+    </button>
+    <div class="iar-right-zone">
+      <button id="iar-fire-react" class="iar-mascot-zone" type="button" title="Give this track Fire!">
+        <img id="iar-mascot-pic" alt="Fire">
+        <div class="iar-fire-meta"><span id="iar-fire-total">0</span><small>FIRE</small></div>
+      </button>
+      <div class="iar-listener-zone">
+        <div>👥 <span id="iar-listener-num">0</span></div>
+        <small>LISTENING<br>NOW</small>
+      </div>
+    </div>
+  </div>
+  <div id="iar-history-slot" class="iar-overlay-history"><div class="iar-hist-row">Loading recent tracks...</div></div>
+  <button id="iar-share-hotspot" class="iar-overlay-share" type="button" aria-label="Share Station"><span id="iar-share-toast"></span></button>
+  <audio id="iar-radio-audio" preload="none"></audio>
+</div>
+
+<div id="iar-app-bar">
+  <button id="iar-install-tip-btn" class="iar-app-btn" type="button">➕ INSTALL IAR RADIO APP</button>
+  <div id="iar-install-modal">
+    <div class="iar-modal-card">
+      <div class="iar-modal-title">📲 INSTALL IAR 24/7 RADIO APP</div>
+      <p><strong>iPhone (Safari):</strong> Tap the <b>Share icon (□↑)</b> at the bottom, then tap <b>"Add to Home Screen"</b>.</p>
+      <p><strong>Android (Chrome):</strong> Tap the <b>3 dots (⋮)</b> at the top-right, then tap <b>"Install app"</b> or <b>"Add to Home screen"</b>.</p>
+      <button id="iar-close-modal" class="iar-app-btn" type="button" style="width:100%; margin-top:6px;">GOT IT</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const DECK_BG_URL = "./iar-player-shell.jpg";
+  const MASCOT_IMG_URL = "./iar-fire-mascot.gif";
+
+  const deck = document.getElementById("iar-skin-deck");
+  const mascotPic = document.getElementById("iar-mascot-pic");
+  deck.style.backgroundImage = `url('${DECK_BG_URL}')`;
+  mascotPic.src = MASCOT_IMG_URL;
+
+  const H = String.fromCharCode(104,116,116,112,115,58,47,47);
+  const YS = H + "az11." + String.fromCharCode(121,101,115,115,116,114,101,97,109,105,110,103,46,110,101,116);
+  const DIRECT_STREAM = YS + ":8250/radio.mp3";
+  const API_URLS = [YS + "/api/nowplaying/independent_artist_radio_"];
+  const SUPABASE_URL = H + "xnqbmrlqkydanddmlqbf." + String.fromCharCode(115,117,112,97,98,97,115,101,46,99,111);
+  const SUPABASE_KEY = "sb_publishable_rTO8wkN86pXWCogtEpdl3g_vas5d8p4";
+
+  const audio = document.getElementById("iar-radio-audio"),
+        playOrb = document.getElementById("iar-play-orb"),
+        orbIcon = document.getElementById("iar-orb-icon"),
+        eqBars = document.getElementById("iar-eq-bars"),
+        volTrigger = document.getElementById("iar-vol-trigger"),
+        volLabel = document.getElementById("iar-vol-label"),
+        muteIcon = document.getElementById("iar-mute-icon"),
+        fireReact = document.getElementById("iar-fire-react"),
+        fireTotal = document.getElementById("iar-fire-total");
+
+  const wavePaths = [document.getElementById("w-1"),document.getElementById("w-2"),document.getElementById("w-3"),document.getElementById("w-4")];
+  const steps = [0,.25,.5,.75,1];
+  let stepIdx = 2, liveStreamUrl = DIRECT_STREAM, activeTrackId = "";
+
+  function updateWaves(){
+    const v = steps[stepIdx];
+    audio.volume = v;
+    volLabel.textContent = Math.round(v*100) + "%";
+    muteIcon.style.display = stepIdx === 0 ? "block" : "none";
+    wavePaths.forEach((p,i) => p.style.opacity = i < stepIdx ? "1" : ".18");
+  }
+  volTrigger.addEventListener("click", () => { stepIdx = (stepIdx+1) % steps.length; updateWaves(); });
+  updateWaves();
+
+  playOrb.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.src = liveStreamUrl;
+      audio.volume = steps[stepIdx];
+      audio.play().catch(err => console.error("Playback error:", err));
+      orbIcon.textContent = "❚❚";
+      eqBars.classList.add("active");
+    } else {
+      audio.pause();
+      audio.src = "";
+      orbIcon.textContent = "▶";
+      eqBars.classList.remove("active");
+    }
+  });
+
+  let browserId = localStorage.getItem("iar_uid");
+  if (!browserId) {
+    browserId = "iar_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    localStorage.setItem("iar_uid", browserId);
+  }
+
+  async function fetchFires(trackId) {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/track_fires?track_id=eq.${encodeURIComponent(trackId)}&select=browser_id`, {
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+      });
+      if (!res.ok) return;
+      const rows = await res.json();
+      fireTotal.textContent = Array.isArray(rows) ? rows.length : 0;
+      const voted = Array.isArray(rows) && rows.some(r => r.browser_id === browserId);
+      fireReact.classList.toggle("voted", voted);
+    } catch(e) {}
+  }
+
+  fireReact.addEventListener("click", async () => {
+    if (!activeTrackId || fireReact.classList.contains("voted")) return;
+    fireReact.classList.add("voted");
+    fireTotal.textContent = parseInt(fireTotal.textContent || "0", 10) + 1;
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/track_fires`, {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({ track_id: activeTrackId, browser_id: browserId })
+      });
+    } catch(e) {}
+  });
+
+  async function pollAzuraCast() {
+    for (const url of API_URLS) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (data.station && data.station.listen_url) liveStreamUrl = data.station.listen_url;
+        const song = data.now_playing.song;
+        document.getElementById("iar-np-title").textContent = song.title || "Live Broadcast";
+        document.getElementById("iar-np-artist").textContent = song.artist || "Independent Artist Radio";
+        if (song.art) document.getElementById("iar-np-art").src = song.art;
+        document.getElementById("iar-listener-num").textContent = data.listeners?.current ?? 0;
+
+        if ("mediaSession" in navigator) {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: song.title || "Live Broadcast",
+            artist: song.artist || "Independent Artist Radio",
+            album: "Independent Artist Radio",
+            artwork: song.art ? [{ src: song.art, sizes: "512x512", type: "image/jpeg" }] : []
+          });
+        }
+
+        const key = song.id || `${song.artist}-${song.title}`;
+        if (key !== activeTrackId) {
+          activeTrackId = key;
+          fireReact.classList.remove("voted");
+          fireTotal.textContent = "0";
+          fetchFires(activeTrackId);
+        }
+
+        const histSlot = document.getElementById("iar-history-slot");
+        const recent = (data.song_history || []).slice(0, 2);
+        if (recent.length) {
+          histSlot.innerHTML = recent.map(item =>
+            `<div class="iar-hist-row"><img src="${item.song.art||''}" alt=""><div class="iar-hist-info"><div class="iar-hist-t">${item.song.title}</div><div class="iar-hist-a">${item.song.artist}</div></div></div>`
+          ).join("");
+        }
+        return;
+      } catch(e) {}
+    }
+  }
+
+  document.getElementById("iar-share-hotspot").addEventListener("click", async () => {
+    const toast = document.getElementById("iar-share-toast");
+    if (navigator.share) {
+      navigator.share({ title: "Independent Artist Radio", text: "Listen live to Independent Artist Radio!", url: window.location.href });
+    } else {
+      await navigator.clipboard.writeText(window.location.href);
+      toast.textContent = "✔ COPIED!";
+      setTimeout(() => { toast.textContent = ""; }, 2000);
+    }
+  });
+
+  const modal = document.getElementById("iar-install-modal");
+  const installBtn = document.getElementById("iar-install-tip-btn");
+  let deferredPrompt = null;
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  installBtn.onclick = async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    } else {
+      modal.style.display = "flex";
+    }
+  };
+  document.getElementById("iar-close-modal").onclick = () => { modal.style.display = "none"; };
+  modal.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" });
+    });
+  }
+
+  pollAzuraCast();
+  setInterval(pollAzuraCast, 15000);
+})();
+</script>
+</body>
+</html>
