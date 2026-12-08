@@ -12,19 +12,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="IAR Player">
   <link rel="apple-touch-icon" href="./iar-logo.png">
-
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
-    html,body{min-height:100vh;background:#0b0c10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#fff}
-    #iar-skin-deck{position:relative;width:100%;max-width:440px;aspect-ratio:944/1280;margin:0 auto;background-color:#0b0c10;background-size:100% 100%;background-repeat:no-repeat;border-radius:18px;overflow:hidden;box-shadow:0 12px 35px rgba(0,0,0,.9)}
-    .iar-overlay-art{position:absolute;top:28.4%;left:11.4%;width:31.8%;aspect-ratio:1/1;border-radius:12px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.8)}
-    .iar-overlay-np{position:absolute;top:28.2%;left:46.5%;right:11%;display:flex;flex-direction:column;align-items:flex-start}
-    .iar-live-pill{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,#8a0000,#e60000);border:1px solid #ff7070;padding:2px 9px;border-radius:12px;font-size:clamp(8px,2.2vw,10px);font-weight:800;letter-spacing:.7px;box-shadow:0 0 10px rgba(255,0,0,.7)}
-    .iar-dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:iarDotPulse 1.1s infinite}
-    .iar-np-sub{font-size:clamp(8px,2.1vw,10px);font-weight:800;color:#f4c868;letter-spacing:.8px;margin-top:4px}
-    .iar-np-title{font-size:clamp(12px,3.6vw,16px);font-weight:800;line-height:1.15;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .iar-np-artist{font-size:clamp(10px,2.8vw,12.5px);color:#cbd3e0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-    .iar-eq-bars{display:flex;align-items:flex-end;gap:2px;height:18px;width:100%;margin-top:5px}
+    html,body{width:100%;min-height:100dvh;background:#0b0c10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#fff;overflow-x:hidden}
+    #iar-skin-deck{position:relative;width:96vw;max-width:440px;aspect-ratio:944/1280;margin:0 auto;background-color:#0b0c10;background-size:100% 100%;background-repeat:no-repeat;border-radius:18px;overflow:hidden;box-shadow:0 12px 35px rgba(0,0,0,.9)}
+    .iar-overlay-art{position:absolute;top:27.6%;left:11.4%;width:31.8%;aspect-ratio:1/1;border-radius:12px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.8)}
+    .iar-overlay-np{position:absolute;top:26.6%;left:45.8%;right:10.5%;height:23.4%;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden}
+    .iar-live-pill{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(90deg,#8a0000,#e60000);border:1px solid #ff7070;padding:1.5px 8px;border-radius:12px;font-size:clamp(7.5px,2.1vw,10px);font-weight:800;letter-spacing:.6px;box-shadow:0 0 10px rgba(255,0,0,.7);flex-shrink:0}
+    .iar-dot{width:5px;height:5px;border-radius:50%;background:#fff;animation:iarDotPulse 1.1s infinite}
+    .iar-np-sub{font-size:clamp(7px,1.9vw,9.5px);font-weight:800;color:#f4c868;letter-spacing:.7px;margin-top:2px;flex-shrink:0}
+    .iar-np-title{font-size:clamp(10px,3vw,14.5px);font-weight:800;line-height:1.1;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;width:100%}
+    .iar-np-artist{font-size:clamp(8.5px,2.3vw,11.5px);color:#cbd3e0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:1px}
+    .iar-eq-bars{display:flex;align-items:flex-end;gap:2px;height:11px;width:100%;margin-top:auto}
     .iar-eq-bars span{flex:1;height:3px;border-radius:2px;transition:height .18s ease}
     .iar-eq-bars span:nth-child(-n+5){background:#ff8c00}
     .iar-eq-bars span:nth-child(n+6):nth-child(-n+10){background:#ff2655}
@@ -33,272 +32,33 @@
     .iar-eq-bars.active span{animation:iarBarDance .6s infinite alternate}
     .iar-eq-bars.active span:nth-child(odd){animation-duration:.42s}
     .iar-eq-bars.active span:nth-child(3n){animation-duration:.78s}
-    .iar-overlay-controls{position:absolute;top:52.8%;left:9.5%;right:9.5%;height:10.5%;display:flex;align-items:center;justify-content:space-between}
-    .iar-vol-zone{width:34%;height:76%;background:transparent;border:none;color:#fff;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:0 2px}
-    #iar-vol-label{font-size:clamp(9px,2.4vw,11px);font-weight:800;color:#ffae42}
-    .iar-orb-zone{width:60px;height:60px;border-radius:50%;border:2.5px solid #ff944d;background:radial-gradient(circle at 35% 30%,#ff5500 0%,#b30000 70%,#4d0000 100%);color:#fff;font-size:21px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(255,68,0,.9);flex-shrink:0}
-    .iar-right-zone{width:37%;height:78%;display:flex;align-items:center;justify-content:space-between;gap:4px;padding-right:4px}
-    .iar-mascot-zone{display:flex;align-items:center;gap:3px;background:rgba(255,85,0,.22);border:1px solid #ff6a00;border-radius:9px;padding:2px 5px 2px 2px;color:#fff;cursor:pointer;flex-shrink:0}
+    .iar-overlay-controls{position:absolute;top:52.6%;left:9%;right:9%;height:10.5%;display:flex;align-items:center;justify-content:space-between}
+    .iar-vol-zone{width:33%;height:76%;background:transparent;border:none;color:#fff;display:flex;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0}
+    .iar-vol-zone svg{width:30px;height:18px;flex-shrink:0}
+    #iar-vol-label{font-size:clamp(8px,2.1vw,10.5px);font-weight:800;color:#ffae42}
+    .iar-orb-zone{width:13%;aspect-ratio:1/1;min-width:40px;max-width:56px;border-radius:50%;border:2px solid #ff944d;background:radial-gradient(circle at 35% 30%,#ff5500 0%,#b30000 70%,#4d0000 100%);color:#fff;font-size:clamp(14px,3.8vw,20px);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(255,68,0,.9);flex-shrink:0}
+    .iar-right-zone{width:37%;height:78%;display:flex;align-items:center;justify-content:flex-end;gap:3px;padding-right:2px}
+    .iar-mascot-zone{display:flex;align-items:center;gap:2px;background:rgba(255,85,0,.22);border:1px solid #ff6a00;border-radius:8px;padding:2px 4px 2px 2px;color:#fff;cursor:pointer;flex-shrink:0}
     .iar-mascot-zone.voted{background:rgba(255,120,0,.45);border-color:#ffd700}
-    #iar-mascot-pic{width:28px;height:28px;object-fit:contain;mix-blend-mode:screen;display:block}
+    #iar-mascot-pic{width:19px;height:19px;object-fit:contain;mix-blend-mode:screen;display:block}
     .iar-fire-meta{display:flex;flex-direction:column;line-height:.95;text-align:left}
-    #iar-fire-total{font-size:clamp(10px,2.7vw,13px);font-weight:900;color:#ffbe3b}
-    .iar-fire-meta small{font-size:6.5px;font-weight:800;color:#ffd8b0}
-    .iar-listener-zone{text-align:right;line-height:1;font-size:clamp(9px,2.4vw,11px);font-weight:800;color:#70dbff;white-space:nowrap}
-    .iar-listener-zone small{display:block;font-size:6px;color:#a8b7c9}
-    .iar-overlay-history{position:absolute;top:70.5%;left:11.5%;right:11.5%;height:16.5%;display:flex;flex-direction:column;justify-content:center;gap:5px}
-    .iar-hist-row{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,rgba(255,65,0,.18),rgba(10,12,18,.85));border:1px solid rgba(255,85,0,.45);border-radius:8px;padding:4px 7px}
-    .iar-hist-row img{width:28px;height:28px;border-radius:5px;object-fit:cover}
-    .iar-hist-info{min-width:0}
-    .iar-hist-t{font-size:clamp(10px,2.7vw,12px);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .iar-hist-a{font-size:clamp(8.5px,2.2vw,10px);color:#b4bdcc}
+    #iar-fire-total{font-size:clamp(8.5px,2.3vw,12px);font-weight:900;color:#ffbe3b}
+    .iar-fire-meta small{font-size:5px;font-weight:800;color:#ffd8b0}
+    .iar-listener-zone{text-align:right;line-height:1;font-size:clamp(7px,1.9vw,9.5px);font-weight:800;color:#70dbff;white-space:nowrap;flex-shrink:0}
+    .iar-listener-zone small{display:block;font-size:4.8px;color:#a8b7c9}
+    .iar-overlay-history{position:absolute;top:72.6%;left:11.2%;right:11.2%;height:15.2%;display:flex;flex-direction:column;justify-content:center;gap:4px}
+    .iar-hist-row{display:flex;align-items:center;gap:6px;background:linear-gradient(90deg,rgba(255,65,0,.18),rgba(10,12,18,.85));border:1px solid rgba(255,85,0,.45);border-radius:8px;padding:2.5px 6px}
+    .iar-hist-row img{width:23px;height:23px;border-radius:4px;object-fit:cover;flex-shrink:0}
+    .iar-hist-info{min-width:0;flex:1}
+    .iar-hist-t{font-size:clamp(9px,2.4vw,11.5px);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .iar-hist-a{font-size:clamp(7.5px,1.9vw,9.5px);color:#b4bdcc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .iar-overlay-share{position:absolute;bottom:4.5%;left:26%;width:48%;height:6.2%;background:transparent;border:none;border-radius:20px;cursor:pointer;color:#00e5ff;font-size:11px;font-weight:800}
-    #iar-app-bar{max-width:440px;width:100%;margin:12px auto 0;text-align:center}
+    #iar-app-bar{width:96vw;max-width:440px;margin:12px auto 0;text-align:center}
     .iar-app-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:12px;font-size:11.5px;font-weight:900;letter-spacing:1px;text-decoration:none;cursor:pointer;background:linear-gradient(90deg,rgba(255,69,0,.28),rgba(0,170,255,.28));border:1.5px solid #eab308;color:#fff;box-shadow:0 0 16px rgba(234,179,8,.35)}
     #iar-install-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999999;display:none;align-items:center;justify-content:center;padding:16px}
     .iar-modal-card{max-width:360px;width:100%;background:linear-gradient(180deg,#181b24,#090a0e);border:2px solid #eab308;border-radius:18px;padding:18px;color:#f8fafc;text-align:left;font-size:13px;line-height:1.45}
     .iar-modal-title{font-size:14px;font-weight:900;letter-spacing:1px;color:#eab308;text-align:center;margin-bottom:10px}
     .iar-modal-card p{margin:8px 0}
     @keyframes iarDotPulse{0%,100%{opacity:1}50%{opacity:.2}}
-    @keyframes iarBarDance{0%{height:3px}100%{height:17px}}
+    @keyframes iarBarDance{0%{height:3px}100%{height:11px}}
   </style>
-</head>
-<body>
-
-<div id="iar-skin-deck">
-  <div class="iar-overlay-np">
-    <div class="iar-live-pill"><span class="iar-dot"></span> ON AIR • LIVE</div>
-    <div class="iar-np-sub">NOW PLAYING</div>
-    <div id="iar-np-title" class="iar-np-title">Connecting...</div>
-    <div id="iar-np-artist" class="iar-np-artist">Independent Artist Radio</div>
-    <div class="iar-eq-bars" id="iar-eq-bars">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-  </div>
-  <img id="iar-np-art" class="iar-overlay-art" alt="Album Cover">
-  <div class="iar-overlay-controls">
-    <button id="iar-vol-trigger" class="iar-vol-zone" type="button" title="Adjust volume">
-      <svg viewBox="0 0 64 36" width="50" height="28" aria-hidden="true">
-        <path d="M6 13 H14 L24 5 V31 L14 23 H6 Z" fill="#f0f4fa"/>
-        <g id="iar-mute-icon" style="display:none;" stroke="#ff4444" stroke-width="2.8" stroke-linecap="round">
-          <line x1="31" y1="12" x2="41" y2="24"/><line x1="41" y1="12" x2="31" y2="24"/>
-        </g>
-        <path id="w-1" d="M30 13 Q34 18 30 23" fill="none" stroke="#ff7700" stroke-width="2.8" stroke-linecap="round"/>
-        <path id="w-2" d="M36 10 Q42 18 36 26" fill="none" stroke="#ff5500" stroke-width="2.8" stroke-linecap="round"/>
-        <path id="w-3" d="M42 7 Q50 18 42 29" fill="none" stroke="#ff3300" stroke-width="2.8" stroke-linecap="round"/>
-        <path id="w-4" d="M48 4 Q58 18 48 32" fill="none" stroke="#ff1100" stroke-width="2.8" stroke-linecap="round"/>
-      </svg>
-      <span id="iar-vol-label">50%</span>
-    </button>
-    <button id="iar-play-orb" class="iar-orb-zone" type="button" aria-label="Play or Pause">
-      <span id="iar-orb-icon">▶</span>
-    </button>
-    <div class="iar-right-zone">
-      <button id="iar-fire-react" class="iar-mascot-zone" type="button" title="Give this track Fire!">
-        <img id="iar-mascot-pic" alt="Fire">
-        <div class="iar-fire-meta"><span id="iar-fire-total">0</span><small>FIRE</small></div>
-      </button>
-      <div class="iar-listener-zone">
-        <div>👥 <span id="iar-listener-num">0</span></div>
-        <small>LISTENING<br>NOW</small>
-      </div>
-    </div>
-  </div>
-  <div id="iar-history-slot" class="iar-overlay-history"><div class="iar-hist-row">Loading recent tracks...</div></div>
-  <button id="iar-share-hotspot" class="iar-overlay-share" type="button" aria-label="Share Station"><span id="iar-share-toast"></span></button>
-  <audio id="iar-radio-audio" preload="none"></audio>
-</div>
-
-<div id="iar-app-bar">
-  <button id="iar-install-tip-btn" class="iar-app-btn" type="button">➕ INSTALL IAR RADIO APP</button>
-  <div id="iar-install-modal">
-    <div class="iar-modal-card">
-      <div class="iar-modal-title">📲 INSTALL IAR 24/7 RADIO APP</div>
-      <p><strong>iPhone (Safari):</strong> Tap the <b>Share icon (□↑)</b> at the bottom, then tap <b>"Add to Home Screen"</b>.</p>
-      <p><strong>Android (Chrome):</strong> Tap the <b>3 dots (⋮)</b> at the top-right, then tap <b>"Install app"</b> or <b>"Add to Home screen"</b>.</p>
-      <button id="iar-close-modal" class="iar-app-btn" type="button" style="width:100%; margin-top:6px;">GOT IT</button>
-    </div>
-  </div>
-</div>
-
-<script>
-(function(){
-  const DECK_BG_URL = "./iar-player-shell.jpg";
-  const MASCOT_IMG_URL = "./iar-fire-mascot.gif";
-
-  const deck = document.getElementById("iar-skin-deck");
-  const mascotPic = document.getElementById("iar-mascot-pic");
-  deck.style.backgroundImage = `url('${DECK_BG_URL}')`;
-  mascotPic.src = MASCOT_IMG_URL;
-
-  const H = String.fromCharCode(104,116,116,112,115,58,47,47);
-  const YS = H + "az11." + String.fromCharCode(121,101,115,115,116,114,101,97,109,105,110,103,46,110,101,116);
-  const DIRECT_STREAM = YS + ":8250/radio.mp3";
-  const API_URLS = [YS + "/api/nowplaying/independent_artist_radio_"];
-  const SUPABASE_URL = H + "xnqbmrlqkydanddmlqbf." + String.fromCharCode(115,117,112,97,98,97,115,101,46,99,111);
-  const SUPABASE_KEY = "sb_publishable_rTO8wkN86pXWCogtEpdl3g_vas5d8p4";
-
-  const audio = document.getElementById("iar-radio-audio"),
-        playOrb = document.getElementById("iar-play-orb"),
-        orbIcon = document.getElementById("iar-orb-icon"),
-        eqBars = document.getElementById("iar-eq-bars"),
-        volTrigger = document.getElementById("iar-vol-trigger"),
-        volLabel = document.getElementById("iar-vol-label"),
-        muteIcon = document.getElementById("iar-mute-icon"),
-        fireReact = document.getElementById("iar-fire-react"),
-        fireTotal = document.getElementById("iar-fire-total");
-
-  const wavePaths = [document.getElementById("w-1"),document.getElementById("w-2"),document.getElementById("w-3"),document.getElementById("w-4")];
-  const steps = [0,.25,.5,.75,1];
-  let stepIdx = 2, liveStreamUrl = DIRECT_STREAM, activeTrackId = "";
-
-  function updateWaves(){
-    const v = steps[stepIdx];
-    audio.volume = v;
-    volLabel.textContent = Math.round(v*100) + "%";
-    muteIcon.style.display = stepIdx === 0 ? "block" : "none";
-    wavePaths.forEach((p,i) => p.style.opacity = i < stepIdx ? "1" : ".18");
-  }
-  volTrigger.addEventListener("click", () => { stepIdx = (stepIdx+1) % steps.length; updateWaves(); });
-  updateWaves();
-
-  playOrb.addEventListener("click", () => {
-    if (audio.paused) {
-      audio.src = liveStreamUrl;
-      audio.volume = steps[stepIdx];
-      audio.play().catch(err => console.error("Playback error:", err));
-      orbIcon.textContent = "❚❚";
-      eqBars.classList.add("active");
-    } else {
-      audio.pause();
-      audio.src = "";
-      orbIcon.textContent = "▶";
-      eqBars.classList.remove("active");
-    }
-  });
-
-  let browserId = localStorage.getItem("iar_uid");
-  if (!browserId) {
-    browserId = "iar_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-    localStorage.setItem("iar_uid", browserId);
-  }
-
-  async function fetchFires(trackId) {
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/track_fires?track_id=eq.${encodeURIComponent(trackId)}&select=browser_id`, {
-        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
-      });
-      if (!res.ok) return;
-      const rows = await res.json();
-      fireTotal.textContent = Array.isArray(rows) ? rows.length : 0;
-      const voted = Array.isArray(rows) && rows.some(r => r.browser_id === browserId);
-      fireReact.classList.toggle("voted", voted);
-    } catch(e) {}
-  }
-
-  fireReact.addEventListener("click", async () => {
-    if (!activeTrackId || fireReact.classList.contains("voted")) return;
-    fireReact.classList.add("voted");
-    fireTotal.textContent = parseInt(fireTotal.textContent || "0", 10) + 1;
-    try {
-      await fetch(`${SUPABASE_URL}/rest/v1/track_fires`, {
-        method: "POST",
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal"
-        },
-        body: JSON.stringify({ track_id: activeTrackId, browser_id: browserId })
-      });
-    } catch(e) {}
-  });
-
-  async function pollAzuraCast() {
-    for (const url of API_URLS) {
-      try {
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) continue;
-        const data = await res.json();
-        if (data.station && data.station.listen_url) liveStreamUrl = data.station.listen_url;
-        const song = data.now_playing.song;
-        document.getElementById("iar-np-title").textContent = song.title || "Live Broadcast";
-        document.getElementById("iar-np-artist").textContent = song.artist || "Independent Artist Radio";
-        if (song.art) document.getElementById("iar-np-art").src = song.art;
-        document.getElementById("iar-listener-num").textContent = data.listeners?.current ?? 0;
-
-        if ("mediaSession" in navigator) {
-          navigator.mediaSession.metadata = new MediaMetadata({
-            title: song.title || "Live Broadcast",
-            artist: song.artist || "Independent Artist Radio",
-            album: "Independent Artist Radio",
-            artwork: song.art ? [{ src: song.art, sizes: "512x512", type: "image/jpeg" }] : []
-          });
-        }
-
-        const key = song.id || `${song.artist}-${song.title}`;
-        if (key !== activeTrackId) {
-          activeTrackId = key;
-          fireReact.classList.remove("voted");
-          fireTotal.textContent = "0";
-          fetchFires(activeTrackId);
-        }
-
-        const histSlot = document.getElementById("iar-history-slot");
-        const recent = (data.song_history || []).slice(0, 2);
-        if (recent.length) {
-          histSlot.innerHTML = recent.map(item =>
-            `<div class="iar-hist-row"><img src="${item.song.art||''}" alt=""><div class="iar-hist-info"><div class="iar-hist-t">${item.song.title}</div><div class="iar-hist-a">${item.song.artist}</div></div></div>`
-          ).join("");
-        }
-        return;
-      } catch(e) {}
-    }
-  }
-
-  document.getElementById("iar-share-hotspot").addEventListener("click", async () => {
-    const toast = document.getElementById("iar-share-toast");
-    if (navigator.share) {
-      navigator.share({ title: "Independent Artist Radio", text: "Listen live to Independent Artist Radio!", url: window.location.href });
-    } else {
-      await navigator.clipboard.writeText(window.location.href);
-      toast.textContent = "✔ COPIED!";
-      setTimeout(() => { toast.textContent = ""; }, 2000);
-    }
-  });
-
-  const modal = document.getElementById("iar-install-modal");
-  const installBtn = document.getElementById("iar-install-tip-btn");
-  let deferredPrompt = null;
-
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-  });
-
-  installBtn.onclick = async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-    } else {
-      modal.style.display = "flex";
-    }
-  };
-  document.getElementById("iar-close-modal").onclick = () => { modal.style.display = "none"; };
-  modal.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
-
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js", { scope: "./" });
-    });
-  }
-
-  pollAzuraCast();
-  setInterval(pollAzuraCast, 15000);
-})();
-</script>
-</body>
-</html>
