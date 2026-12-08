@@ -153,7 +153,7 @@
 
   const wavePaths = [document.getElementById("w-1"),document.getElementById("w-2"),document.getElementById("w-3"),document.getElementById("w-4")];
   const steps = [0,.25,.5,.75,1];
-  let stepIdx = 2, liveStreamUrl = DIRECT_STREAM, activeTrackId = "";
+  let stepIdx = 2, liveStreamUrl = DIRECT_STREAM, activeTrackKey = "";
 
   function updateWaves(){
     const v = steps[stepIdx];
@@ -180,29 +180,37 @@
     }
   });
 
-  let browserId = localStorage.getItem("iar_uid");
-  if (!browserId) {
-    browserId = "iar_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-    localStorage.setItem("iar_uid", browserId);
+  function makeUuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+      const r = Math.random() * 16 | 0;
+      return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+    });
+  }
+
+  let browserId = localStorage.getItem("iar_uuid");
+  if (!browserId || browserId.length !== 36) {
+    browserId = makeUuid();
+    localStorage.setItem("iar_uuid", browserId);
   }
 
   function getLocalVotes() {
     try { return JSON.parse(localStorage.getItem("iar_voted_tracks") || "{}"); } catch(e) { return {}; }
   }
-  function setLocalVote(trackId) {
+  function setLocalVote(trackKey) {
     const votes = getLocalVotes();
-    votes[trackId] = true;
+    votes[trackKey] = true;
     localStorage.setItem("iar_voted_tracks", JSON.stringify(votes));
   }
 
-  async function fetchFires(trackId) {
-    const localVoted = !!getLocalVotes()[trackId];
+  async function fetchFires(trackKey) {
+    const localVoted = !!getLocalVotes()[trackKey];
     if (localVoted) {
       fireReact.classList.add("voted");
       fireTotal.textContent = Math.max(parseInt(fireTotal.textContent || "0", 10), 1);
     }
     try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/track_fires?track_id=eq.${encodeURIComponent(trackId)}&select=browser_id`, {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/iar_track_fire?track_key=eq.${encodeURIComponent(trackKey)}&select=browser_id`, {
         cache: "no-store",
         headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
       });
@@ -210,7 +218,7 @@
       const rows = await res.json();
       const remoteCount = Array.isArray(rows) ? rows.length : 0;
       const remoteVoted = Array.isArray(rows) && rows.some(r => r.browser_id === browserId);
-      if (remoteVoted) setLocalVote(trackId);
+      if (remoteVoted) setLocalVote(trackKey);
       const isVoted = localVoted || remoteVoted;
       fireReact.classList.toggle("voted", isVoted);
       fireTotal.textContent = isVoted ? Math.max(remoteCount, 1) : remoteCount;
@@ -218,12 +226,12 @@
   }
 
   fireReact.addEventListener("click", async () => {
-    if (!activeTrackId || fireReact.classList.contains("voted")) return;
+    if (!activeTrackKey || fireReact.classList.contains("voted")) return;
     fireReact.classList.add("voted");
-    setLocalVote(activeTrackId);
+    setLocalVote(activeTrackKey);
     fireTotal.textContent = parseInt(fireTotal.textContent || "0", 10) + 1;
     try {
-      await fetch(`${SUPABASE_URL}/rest/v1/track_fires`, {
+      await fetch(`${SUPABASE_URL}/rest/v1/iar_track_fire`, {
         method: "POST",
         headers: {
           apikey: SUPABASE_KEY,
@@ -231,7 +239,7 @@
           "Content-Type": "application/json",
           Prefer: "resolution=ignore-duplicates,return=minimal"
         },
-        body: JSON.stringify({ track_id: activeTrackId, browser_id: browserId })
+        body: JSON.stringify({ track_key: activeTrackKey, browser_id: browserId })
       });
     } catch(e) {}
   });
@@ -258,14 +266,14 @@
           });
         }
 
-        const key = song.id || `${(song.artist || "").trim()} - ${(song.title || "").trim()}`;
-        if (key !== activeTrackId) {
-          activeTrackId = key;
+        const key = `${(song.title || "").trim()}::${(song.artist || "").trim()}`;
+        if (key !== activeTrackKey) {
+          activeTrackKey = key;
           fireReact.classList.remove("voted");
           fireTotal.textContent = "0";
-          fetchFires(activeTrackId);
-        } else if (activeTrackId) {
-          fetchFires(activeTrackId);
+          fetchFires(activeTrackKey);
+        } else if (activeTrackKey) {
+          fetchFires(activeTrackKey);
         }
 
         const histSlot = document.getElementById("iar-history-slot");
