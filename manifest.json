@@ -1,0 +1,25 @@
+{
+  "name": "Independent Artist Radio",
+  "short_name": "IAR Player",
+  "description": "24/7 Independent Artist Radio Live Broadcast",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0c10",
+  "theme_color": "#0b0c10",
+  "icons": [
+    {
+      "src": "./iar-logo.png",
+      "sizes": "1080x1093",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./iar-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
