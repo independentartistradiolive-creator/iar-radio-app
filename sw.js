@@ -1,4 +1,4 @@
-const CACHE_NAME = 'iar-player-v5';
+const CACHE_NAME = 'iar-player-v7';
 const APP_SHELL = [
   './',
   './index.html',
