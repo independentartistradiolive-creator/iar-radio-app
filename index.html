@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;background:radial-gradient(circle at 50% 18%,#1a080c 0%,#07080c 60%,#040508 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#fff}
-#iar-skin-deck{position:relative;width:100%;max-width:440px;aspect-ratio:944/1280;background-color:#0b0c10;background-image:url("player-frame.png");background-size:100% 100%;background-repeat:no-repeat;border-radius:18px;overflow:hidden;box-shadow:0 12px 35px rgba(0,0,0,.95)}
+#iar-skin-deck{position:relative;width:100%;max-width:440px;aspect-ratio:944/1280;background-color:#0b0c10;background-image:url("iar-player-shell.jpg");background-size:100% 100%;background-repeat:no-repeat;border-radius:18px;overflow:hidden;box-shadow:0 12px 35px rgba(0,0,0,.95)}
 .iar-overlay-art{position:absolute;top:28.4%;left:11.4%;width:31.8%;aspect-ratio:1/1;border-radius:12px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.8)}
 .iar-overlay-np{position:absolute;top:28.2%;left:46.5%;right:11%;display:flex;flex-direction:column;align-items:flex-start}
 .iar-live-pill{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,#8a0000,#e60000);border:1px solid #ff7070;padding:2px 9px;border-radius:12px;font-size:clamp(8px,2.2vw,10px);font-weight:800;letter-spacing:.7px;box-shadow:0 0 10px rgba(255,0,0,.7)}
@@ -71,7 +71,7 @@ body{margin:0;min-height:100dvh;background:radial-gradient(circle at 50% 18%,#1a
 </button>
 <div class="iar-right-zone">
 <button id="iar-fire-react" class="iar-mascot-zone" type="button" title="Give this track Fire!">
-<canvas id="iar-mascot-still" width="28" height="28"></canvas><img id="iar-mascot-pic" src="fire-mascot.gif" alt="Fire" style="display:none;">
+<canvas id="iar-mascot-still" width="28" height="28"></canvas><img id="iar-mascot-pic" src="iar-fire-mascot.gif" alt="Fire" style="display:none;">
 <div class="iar-fire-meta"><span id="iar-fire-total">0</span><small>FIRE</small></div>
 </button>
 <div class="iar-listener-zone">
@@ -87,7 +87,7 @@ body{margin:0;min-height:100dvh;background:radial-gradient(circle at 50% 18%,#1a
 <button id="iar-install-btn" type="button" style="display:none;">📲 INSTALL IAR RADIO APP</button>
 <script>
 (function(){
-var mOrigSrc="fire-mascot.gif",mTimer=null;
+var mOrigSrc="iar-fire-mascot.gif",mTimer=null;
 var mascotPic=document.getElementById("iar-mascot-pic"),sc=document.getElementById("iar-mascot-still");
 function drawStill(){if(sc&&!sc.dataset.drawn&&mascotPic.complete&&mascotPic.naturalWidth){sc.getContext("2d").drawImage(mascotPic,0,0,28,28);sc.dataset.drawn="1";}}
 mascotPic.onload=drawStill;drawStill();
