@@ -39,6 +39,7 @@ body{margin:0;min-height:100dvh;background:radial-gradient(circle at 50% 18%,#1a
 .iar-hist-a{font-size:clamp(8.5px,2.2vw,10px);color:#b4bdcc}
 .iar-overlay-share{position:absolute;bottom:4.5%;left:26%;width:48%;height:6.2%;background:transparent;border:none;border-radius:20px;cursor:pointer;color:#00e5ff;font-size:11px;font-weight:800}
 #iar-install-btn{margin-top:14px;padding:10px 20px;border-radius:12px;background:linear-gradient(90deg,#1f232c,#111319);border:1.5px solid #cbd5e1;color:#f8fafc;font-size:11.5px;font-weight:900;letter-spacing:1px;cursor:pointer;box-shadow:0 0 18px rgba(239,68,68,.35)}
+#iar-submit-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:11px 22px;border-radius:12px;background:linear-gradient(90deg,#991b1b,#ef4444);border:1.5px solid #f8fafc;color:#fff;font-size:11.5px;font-weight:900;letter-spacing:1px;text-decoration:none;box-shadow:0 0 20px rgba(239,68,68,.55)}
 @keyframes iarDotPulse{0%,100%{opacity:1}50%{opacity:.2}}
 </style>
 </head>
@@ -85,6 +86,7 @@ body{margin:0;min-height:100dvh;background:radial-gradient(circle at 50% 18%,#1a
 <audio id="iar-radio-audio" preload="none"></audio>
 </div>
 <button id="iar-install-btn" type="button" style="display:none;">📲 INSTALL IAR RADIO APP</button>
+<a id="iar-submit-btn" href="https://tally.so" target="_blank" rel="noopener">🎤 SUBMIT YOUR MUSIC</a>
 <script>
 (function(){
 var mOrigSrc="iar-fire-mascot.gif",mTimer=null;
