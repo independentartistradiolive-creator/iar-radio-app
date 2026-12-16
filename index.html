@@ -242,6 +242,14 @@ var song=data.now_playing.song;
 document.getElementById("iar-np-title").textContent=song.title||"Live Broadcast";
 document.getElementById("iar-np-artist").textContent=song.artist||"Independent Artist Radio";
 if(song.art)document.getElementById("iar-np-art").src=song.art;
+  if ("mediaSession" in navigator && song) {
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: song.title || "Independent Artist Radio",
+    artist: song.artist || "Independent Artist Radio",
+    album: "IAR - INDEPENDENT ARTIST RADIO",
+    artwork: song.art ? [{ src: song.art, sizes: "512x512", type: "image/png" }] : []
+  });
+}
 document.getElementById("iar-listener-num").textContent=(data.listeners&&data.listeners.current)||0;
 var key=(song.title||"").trim()+"::"+(song.artist||"").trim();
 if(key!==activeTrackKey){activeTrackKey=key;fireReact.classList.remove("voted");fireTotal.textContent="0";fetchFires(activeTrackKey);}else if(activeTrackKey){fetchFires(activeTrackKey);}
