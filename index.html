@@ -76,7 +76,7 @@ body{margin:0;min-height:100dvh;background:radial-gradient(circle at 50% 18%,#1a
 <div class="iar-right-zone">
 <button id="iar-fire-react" class="iar-mascot-zone" type="button" title="Give this track Fire!">
 <canvas id="iar-mascot-still" width="28" height="28"></canvas><img id="iar-mascot-pic" src="iar-fire-mascot.gif" alt="Fire" style="display:none;">
-<div class="iar-fire-meta"><span id="iar-fire-total">0</span><small>TOTAL FIRE</small></div>
+<div class="iar-fire-meta"><span id="iar-fire-total">0</span><small>FIRE</small></div>
 </button>
 </div>
 </div>
@@ -194,26 +194,20 @@ function getLocalVotes(){try{return JSON.parse(localStorage.getItem("iar_voted_t
 function setLocalVote(k){var v=getLocalVotes();v[k]=true;localStorage.setItem("iar_voted_tracks",JSON.stringify(v));}
 
 async function fetchFires(k){
-var localVotes=getLocalVotes();
-var lv=!!localVotes[k];
-var localTotal=Object.keys(localVotes).length;
-if(lv)fireReact.classList.add("voted");
+if(!k)return;
+var lv=!!getLocalVotes()[k];
+if(lv){fireReact.classList.add("voted");fireTotal.textContent=Math.max(parseInt(fireTotal.textContent||"0",10),1);}
 try{
-var res=await fetch(SUPABASE_URL+"/rest/v1/iar_track_fire?select=track_key,browser_id",{cache:"no-store",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
-if(!res.ok){
-fireTotal.textContent=Math.max(parseInt(fireTotal.textContent||"0",10),localTotal);
-return;
-}
+var res=await fetch(SUPABASE_URL+"/rest/v1/iar_track_fire?track_key=eq."+encodeURIComponent(k)+"&select=browser_id",{cache:"no-store",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
+if(!res.ok)return;
 var rows=await res.json();
-var totalCount=Array.isArray(rows)?rows.length:0;
-var rv=Array.isArray(rows)&&rows.some(function(r){return r.track_key===k&&r.browser_id===browserId;});
+var rc=Array.isArray(rows)?rows.length:0;
+var rv=Array.isArray(rows)&&rows.some(function(r){return r.browser_id===browserId;});
 if(rv)setLocalVote(k);
 var isVoted=lv||rv;
 fireReact.classList.toggle("voted",isVoted);
-fireTotal.textContent=Math.max(totalCount,localTotal);
-}catch(e){
-fireTotal.textContent=Math.max(parseInt(fireTotal.textContent||"0",10),localTotal);
-}
+fireTotal.textContent=isVoted?Math.max(rc,1):rc;
+}catch(e){}
 }
 
 fireReact.addEventListener("click",async function(){
@@ -255,6 +249,7 @@ var key=(song.title||"").trim()+"::"+(song.artist||"").trim();
 if(key!==activeTrackKey){
 activeTrackKey=key;
 fireReact.classList.remove("voted");
+fireTotal.textContent="0";
 fetchFires(activeTrackKey);
 }else if(activeTrackKey){
 fetchFires(activeTrackKey);
@@ -273,7 +268,6 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();def
 installBtn.addEventListener("click",async function(){if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display="none";});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 
-fetchFires("");
 pollAzuraCast();setInterval(pollAzuraCast,15000);
 })();
 </script>
