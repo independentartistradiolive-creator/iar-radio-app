@@ -27,15 +27,13 @@ body{margin:0;min-height:100dvh;background:radial-gradient(circle at 50% 18%,#1a
 .iar-vol-zone{width:34%;height:76%;background:transparent;border:none;color:#fff;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:0 2px}
 #iar-vol-label{font-size:clamp(9px,2.4vw,11px);font-weight:800;color:#ffae42}
 .iar-orb-zone{width:60px;height:60px;border-radius:50%;border:2.5px solid #ff944d;background:radial-gradient(circle at 35% 30%,#ff5500 0%,#b30000 70%,#4d0000 100%);color:#fff;font-size:21px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(255,68,0,.9);flex-shrink:0}
-.iar-right-zone{width:37%;height:78%;display:flex;align-items:center;justify-content:space-between;gap:4px;padding-right:4px}
-.iar-mascot-zone{display:flex;align-items:center;gap:3px;background:rgba(255,85,0,.22);border:1px solid #ff6a00;border-radius:9px;padding:2px 5px 2px 2px;color:#fff;cursor:pointer;flex-shrink:0}
+.iar-right-zone{width:34%;height:78%;display:flex;align-items:center;justify-content:center}
+.iar-mascot-zone{display:flex;align-items:center;gap:5px;background:rgba(255,85,0,.22);border:1px solid #ff6a00;border-radius:10px;padding:4px 10px 4px 6px;color:#fff;cursor:pointer;flex-shrink:0}
 .iar-mascot-zone.voted{background:rgba(255,120,0,.45);border-color:#ffd700}
 #iar-mascot-still,#iar-mascot-pic{width:28px;height:28px;object-fit:contain;mix-blend-mode:screen;display:block}
-.iar-fire-meta{display:flex;flex-direction:column;line-height:.95;text-align:left}
-#iar-fire-total{font-size:clamp(10px,2.7vw,13px);font-weight:900;color:#ffbe3b}
-.iar-fire-meta small{font-size:6.5px;font-weight:800;color:#ffd8b0}
-.iar-listener-zone{text-align:right;line-height:1;font-size:clamp(9px,2.4vw,11px);font-weight:800;color:#70dbff;white-space:nowrap}
-.iar-listener-zone small{display:block;font-size:6px;color:#a8b7c9}
+.iar-fire-meta{display:flex;flex-direction:column;line-height:1;text-align:left}
+#iar-fire-total{font-size:clamp(11px,3vw,14px);font-weight:900;color:#ffbe3b}
+.iar-fire-meta small{font-size:7px;font-weight:800;color:#ffd8b0;letter-spacing:.4px}
 .iar-overlay-history{position:absolute;top:70.5%;left:11.5%;right:11.5%;height:16.5%;display:flex;flex-direction:column;justify-content:center;gap:5px}
 .iar-hist-row{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,rgba(255,65,0,.18),rgba(10,12,18,.85));border:1px solid rgba(255,85,0,.45);border-radius:8px;padding:4px 7px}
 .iar-hist-row img{width:28px;height:28px;border-radius:5px;object-fit:cover}
@@ -78,12 +76,8 @@ body{margin:0;min-height:100dvh;background:radial-gradient(circle at 50% 18%,#1a
 <div class="iar-right-zone">
 <button id="iar-fire-react" class="iar-mascot-zone" type="button" title="Give this track Fire!">
 <canvas id="iar-mascot-still" width="28" height="28"></canvas><img id="iar-mascot-pic" src="iar-fire-mascot.gif" alt="Fire" style="display:none;">
-<div class="iar-fire-meta"><span id="iar-fire-total">0</span><small>FIRE</small></div>
+<div class="iar-fire-meta"><span id="iar-fire-total">0</span><small>TOTAL FIRE</small></div>
 </button>
-<div class="iar-listener-zone">
-<div>👥 <span id="iar-listener-num">0</span></div>
-<small>LISTENING<br>NOW</small>
-</div>
 </div>
 </div>
 <div id="iar-history-slot" class="iar-overlay-history"><div class="iar-hist-row">Loading recent tracks...</div></div>
@@ -91,7 +85,7 @@ body{margin:0;min-height:100dvh;background:radial-gradient(circle at 50% 18%,#1a
 <audio id="iar-radio-audio" preload="none"></audio>
 </div>
 <button id="iar-install-btn" type="button" style="display:none;">📲 INSTALL IAR RADIO APP</button>
-<a id="iar-submit-btn" href="https://tally.so/r/q5GkGG" target="_blank" rel="noopener">🎤 SUBMIT YOUR MUSIC</a>
+<a id="iar-submit-btn" href="https://tally.so" target="_blank" rel="noopener">🎤 SUBMIT YOUR MUSIC</a>
 <script>
 (function(){
 var mOrigSrc="iar-fire-mascot.gif",mTimer=null;
@@ -200,19 +194,26 @@ function getLocalVotes(){try{return JSON.parse(localStorage.getItem("iar_voted_t
 function setLocalVote(k){var v=getLocalVotes();v[k]=true;localStorage.setItem("iar_voted_tracks",JSON.stringify(v));}
 
 async function fetchFires(k){
-var lv=!!getLocalVotes()[k];
-if(lv){fireReact.classList.add("voted");fireTotal.textContent=Math.max(parseInt(fireTotal.textContent||"0",10),1);}
+var localVotes=getLocalVotes();
+var lv=!!localVotes[k];
+var localTotal=Object.keys(localVotes).length;
+if(lv)fireReact.classList.add("voted");
 try{
-var res=await fetch(SUPABASE_URL+"/rest/v1/iar_track_fire?track_key=eq."+encodeURIComponent(k)+"&select=browser_id",{cache:"no-store",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
-if(!res.ok)return;
+var res=await fetch(SUPABASE_URL+"/rest/v1/iar_track_fire?select=track_key,browser_id",{cache:"no-store",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
+if(!res.ok){
+fireTotal.textContent=Math.max(parseInt(fireTotal.textContent||"0",10),localTotal);
+return;
+}
 var rows=await res.json();
-var rc=Array.isArray(rows)?rows.length:0;
-var rv=Array.isArray(rows)&&rows.some(function(r){return r.browser_id===browserId;});
+var totalCount=Array.isArray(rows)?rows.length:0;
+var rv=Array.isArray(rows)&&rows.some(function(r){return r.track_key===k&&r.browser_id===browserId;});
 if(rv)setLocalVote(k);
 var isVoted=lv||rv;
 fireReact.classList.toggle("voted",isVoted);
-fireTotal.textContent=isVoted?Math.max(rc,1):rc;
-}catch(e){}
+fireTotal.textContent=Math.max(totalCount,localTotal);
+}catch(e){
+fireTotal.textContent=Math.max(parseInt(fireTotal.textContent||"0",10),localTotal);
+}
 }
 
 fireReact.addEventListener("click",async function(){
@@ -242,17 +243,22 @@ var song=data.now_playing.song;
 document.getElementById("iar-np-title").textContent=song.title||"Live Broadcast";
 document.getElementById("iar-np-artist").textContent=song.artist||"Independent Artist Radio";
 if(song.art)document.getElementById("iar-np-art").src=song.art;
-  if ("mediaSession" in navigator && song) {
-  navigator.mediaSession.metadata = new MediaMetadata({
-    title: song.title || "Independent Artist Radio",
-    artist: song.artist || "Independent Artist Radio",
-    album: song.album || "Independent Artist Radio",
-    artwork: song.art ? [{ src: song.art, sizes: "512x512", type: "image/png" }] : []
-  });
+if ("mediaSession" in navigator && song) {
+navigator.mediaSession.metadata = new MediaMetadata({
+title: song.title || "Independent Artist Radio",
+artist: song.artist || "Independent Artist Radio",
+album: song.album || "Independent Artist Radio",
+artwork: song.art ? [{ src: song.art, sizes: "512x512", type: "image/png" }] : []
+});
 }
-document.getElementById("iar-listener-num").textContent=(data.listeners&&data.listeners.current)||0;
 var key=(song.title||"").trim()+"::"+(song.artist||"").trim();
-if(key!==activeTrackKey){activeTrackKey=key;fireReact.classList.remove("voted");fireTotal.textContent="0";fetchFires(activeTrackKey);}else if(activeTrackKey){fetchFires(activeTrackKey);}
+if(key!==activeTrackKey){
+activeTrackKey=key;
+fireReact.classList.remove("voted");
+fetchFires(activeTrackKey);
+}else if(activeTrackKey){
+fetchFires(activeTrackKey);
+}
 var histSlot=document.getElementById("iar-history-slot"),recent=Array.isArray(data.song_history)?data.song_history.slice(0,2):new Array();
 if(recent.length)histSlot.innerHTML=recent.map(function(item){return'<div class="iar-hist-row"><img src="'+(item.song.art||"")+'" alt=""><div class="iar-hist-info"><div class="iar-hist-t">'+item.song.title+'</div><div class="iar-hist-a">'+item.song.artist+'</div></div></div>';}).join("");
 return;
@@ -267,6 +273,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();def
 installBtn.addEventListener("click",async function(){if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display="none";});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 
+fetchFires("");
 pollAzuraCast();setInterval(pollAzuraCast,15000);
 })();
 </script>
