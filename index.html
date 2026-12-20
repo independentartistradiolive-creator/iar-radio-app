@@ -198,14 +198,15 @@ if(!k)return;
 var lv=!!getLocalVotes()[k];
 if(lv){fireReact.classList.add("voted");fireTotal.textContent=Math.max(parseInt(fireTotal.textContent||"0",10),1);}
 try{
-var res=await fetch(SUPABASE_URL+"/rest/v1/iar_track_fire?track_key=eq."+encodeURIComponent(k)+"&select=track_key",{cache:"no-store",headers:{apikey:SUPABASE_KEY,Prefer:"count=exact",Range:"0-0"}});
+var res=await fetch(SUPABASE_URL+"/rest/v1/iar_track_fire?track_key=eq."+encodeURIComponent(k)+"&select=browser_id",{cache:"no-store",headers:{apikey:SUPABASE_KEY}});
 if(!res.ok)return;
-var cr=res.headers.get("content-range")||"";
-var parts=cr.split("/");
-var rc=parts.length===2?parseInt(parts[1],10):0;
-if(isNaN(rc))rc=0;
-fireReact.classList.toggle("voted",lv);
-fireTotal.textContent=lv?Math.max(rc,1):rc;
+var rows=await res.json();
+var rc=Array.isArray(rows)?rows.length:0;
+var rv=Array.isArray(rows)&&rows.some(function(r){return r.browser_id===browserId;});
+if(rv)setLocalVote(k);
+var isVoted=lv||rv;
+fireReact.classList.toggle("voted",isVoted);
+fireTotal.textContent=isVoted?Math.max(rc,1):rc;
 }catch(e){}
 }
 
