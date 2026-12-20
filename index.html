@@ -97,8 +97,8 @@ var H=String.fromCharCode(104,116,116,112,115,58,47,47);
 var YS=H+"az11."+String.fromCharCode(121,101,115,115,116,114,101,97,109,105,110,103,46,110,101,116);
 var DIRECT_STREAM=YS+":8250/radio.mp3";
 var API_URLS=new Array(YS+"/api/nowplaying/independent_artist_radio_");
-var SUPABASE_URL=H+"xnqbmrlqkydanddmlqbf."+String.fromCharCode(115,117,112,97,98,97,115,101,46,99,111);
-var SUPABASE_KEY="sb_publishable_rTO8wkN86pXWCogtEpdl3g_vas5d8p4";
+var SUPABASE_URL="https://bskpdhvspxovetrlhymh.supabase.co";
+var SUPABASE_KEY="sb_publishable_BtCCNVFbV1VykuL_kKePJw_4lMlXuCC";
 
 var audio=document.getElementById("iar-radio-audio"),playOrb=document.getElementById("iar-play-orb"),orbIcon=document.getElementById("iar-orb-icon"),volTrigger=document.getElementById("iar-vol-trigger"),volLabel=document.getElementById("iar-vol-label"),muteIcon=document.getElementById("iar-mute-icon"),fireReact=document.getElementById("iar-fire-react"),fireTotal=document.getElementById("iar-fire-total");
 var wavePaths=new Array(document.getElementById("w-1"),document.getElementById("w-2"),document.getElementById("w-3"),document.getElementById("w-4"));
@@ -198,15 +198,14 @@ if(!k)return;
 var lv=!!getLocalVotes()[k];
 if(lv){fireReact.classList.add("voted");fireTotal.textContent=Math.max(parseInt(fireTotal.textContent||"0",10),1);}
 try{
-var res=await fetch(SUPABASE_URL+"/rest/v1/iar_track_fire?track_key=eq."+encodeURIComponent(k)+"&select=browser_id",{cache:"no-store",headers:{apikey:SUPABASE_KEY}});
+var res=await fetch(SUPABASE_URL+"/rest/v1/iar_track_fire?track_key=eq."+encodeURIComponent(k)+"&select=track_key",{cache:"no-store",headers:{apikey:SUPABASE_KEY,Prefer:"count=exact",Range:"0-0"}});
 if(!res.ok)return;
-var rows=await res.json();
-var rc=Array.isArray(rows)?rows.length:0;
-var rv=Array.isArray(rows)&&rows.some(function(r){return r.browser_id===browserId;});
-if(rv)setLocalVote(k);
-var isVoted=lv||rv;
-fireReact.classList.toggle("voted",isVoted);
-fireTotal.textContent=isVoted?Math.max(rc,1):rc;
+var cr=res.headers.get("content-range")||"";
+var parts=cr.split("/");
+var rc=parts.length===2?parseInt(parts[1],10):0;
+if(isNaN(rc))rc=0;
+fireReact.classList.toggle("voted",lv);
+fireTotal.textContent=lv?Math.max(rc,1):rc;
 }catch(e){}
 }
 
@@ -223,7 +222,7 @@ fireReact.classList.add("voted");
 setLocalVote(activeTrackKey);
 fireTotal.textContent=parseInt(fireTotal.textContent||"0",10)+1;
 try{
-await fetch(SUPABASE_URL+"/rest/v1/iar_track_fire",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({track_key:activeTrackKey,browser_id:browserId})});
+await fetch(SUPABASE_URL+"/rest/v1/iar_track_fire",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json",Prefer:"resolution=ignore-duplicates,return=minimal"},body:JSON.stringify({track_key:activeTrackKey,browser_id:browserId})});
 fetchFires(activeTrackKey);
 }catch(e){}
 });
