@@ -9,11 +9,11 @@
 <link rel="apple-touch-icon" href="iar-logo.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:12px;min-height:100vh;background:#07080b;color:#fff;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}
+html,body{margin:0;padding:8px;width:100%;min-height:100dvh;background:#07080b;color:#fff;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #iar-skin-deck{position:relative;width:100%;max-width:440px;aspect-ratio:944/1280;margin:0 auto;background-color:#0b0c10;background-image:url('iar-player-shell.jpg');background-size:100% 100%;background-repeat:no-repeat;border-radius:18px;overflow:hidden;box-shadow:0 12px 35px rgba(0,0,0,.95)}
 .iar-overlay-art{position:absolute;top:28.4%;left:11.4%;width:31.8%;aspect-ratio:1/1;border-radius:12px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.8)}
 .iar-overlay-np{position:absolute;top:28.2%;left:46.5%;right:11%;display:flex;flex-direction:column;align-items:flex-start}
-.iar-live-pill{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,#1e222b,#0f1117);border:1px solid #cbd5e1;padding:2px 9px;border-radius:12px;font-size:clamp(8px,2.2vw,10px);font-weight:800;letter-spacing:.7px;color:#f8fafc;box-shadow:0 0 10px rgba(148,163,184,.35)}
+.iar-live-pill{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;background:linear-gradient(90deg,#1e222b,#0f1117);border:1px solid #cbd5e1;padding:2px 9px;border-radius:12px;font-size:clamp(8px,2.2vw,10px);font-weight:800;letter-spacing:.7px;color:#f8fafc;box-shadow:0 0 10px rgba(148,163,184,.35)}
 .iar-dot{width:6px;height:6px;border-radius:50%;background:#ef4444;animation:iarDotPulse 1.1s infinite}
 .iar-np-sub{font-size:clamp(8px,2.1vw,10px);font-weight:800;color:#cbd5e1;letter-spacing:.8px;margin-top:4px}
 .iar-np-title{font-size:clamp(12px,3.6vw,16px);font-weight:800;line-height:1.15;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -22,7 +22,7 @@ html,body{margin:0;padding:12px;min-height:100vh;background:#07080b;color:#fff;f
 .iar-overlay-controls{position:absolute;top:52.8%;left:9.5%;right:9.5%;height:10.5%;display:flex;align-items:center;justify-content:space-between}
 .iar-vol-zone{width:34%;height:76%;background:transparent;border:none;color:#fff;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:0 2px}
 #iar-vol-label{font-size:clamp(9px,2.4vw,11px);font-weight:800;color:#e2e8f0}
-.iar-orb-zone{width:58px;height:58px;border-radius:50%;border:2px solid #e2e8f0;background:radial-gradient(circle at 35% 28%,#475569 0%,#181c24 55%,#07080b 100%);color:#f8fafc;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 3px rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.92),0 0 16px rgba(148,163,184,.45),0 6px 14px rgba(0,0,0,.9);flex-shrink:0;transition:transform .12s ease}
+.iar-orb-zone{width:54px;height:54px;background:transparent;border:none;box-shadow:none;color:#f8fafc;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-shadow:0 0 12px rgba(255,255,255,.75),0 2px 6px rgba(0,0,0,.95);flex-shrink:0;transition:transform .12s ease}
 .iar-orb-zone:active{transform:scale(.95)}
 .iar-right-zone{width:36%;height:78%;display:flex;align-items:center;justify-content:space-between;gap:5px;padding-right:2px}
 .iar-mascot-zone{display:flex;align-items:center;gap:3px;background:linear-gradient(180deg,#1e222b,#0b0d12);border:1px solid #94a3b8;border-radius:9px;padding:3px 6px 3px 3px;color:#fff;cursor:pointer;flex-shrink:0}
