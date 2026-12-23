@@ -179,6 +179,16 @@
     "button_label": "🎧 Stream Liyah Liyah",
     "sort_order": 20
   },
+  
+  {
+    "name": "Estelle V",
+    "tagline": "",
+    "bio": "Estelle V is an French synth-pop project from the Russian Far East, created to revive the golden era of romantic French synth-pop from the 1980s and 1990s. Developed by an independent songwriter and producer who chooses to stay behind the scenes, the project was founded to promote French synth-pop in Russia and beyond, bringing back the timeless melodies and nostalgic atmosphere of past decades.",
+    "image": "Estelle V.jpg",
+    "spotify_id": "20zasKUNsEbKsI1PJafzIs"",
+    "button_label": "🎧 Estelle V",
+    "sort_order": 21
+  }
   {
     "name": "The Unseen303",
     "tagline": "Two Voices. One Sound.",
