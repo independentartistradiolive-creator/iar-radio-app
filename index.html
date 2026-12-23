@@ -17,8 +17,10 @@ html,body{margin:0;padding:8px;width:100%;min-height:100dvh;background:#07080b;c
 .iar-dot{width:6px;height:6px;border-radius:50%;background:#ef4444;animation:iarDotPulse 1.1s infinite}
 .iar-np-sub{font-size:clamp(8px,2.1vw,10px);font-weight:800;color:#cbd5e1;letter-spacing:.8px;margin-top:4px}
 .iar-np-title{font-size:clamp(12px,3.6vw,16px);font-weight:800;line-height:1.15;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.iar-np-artist{font-size:clamp(10px,2.8vw,12.5px);color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#iar-wave-cv{width:100%;height:22px;margin-top:4px;display:block}
+.iar-np-artist{font-size:clamp(11.5px,3.1vw,14px);font-weight:700;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#iar-wave-cv{width:100%;height:20px;margin-top:3px;display:block}
+.iar-np-ticker{width:100%;overflow:hidden;white-space:nowrap;margin-top:2px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+#iar-np-tick-txt{display:inline-block;padding-left:100%;font-size:clamp(8.5px,2.3vw,10.5px);font-weight:800;letter-spacing:.6px;color:#fde047;text-shadow:0 0 8px rgba(250,204,21,.65);animation:iarNpMarquee 18s linear infinite}
 .iar-overlay-controls{position:absolute;top:52.8%;left:9.5%;right:9.5%;height:10.5%;display:flex;align-items:center;justify-content:space-between}
 .iar-vol-zone{width:34%;height:76%;background:transparent;border:none;color:#fff;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:0 2px}
 #iar-vol-label{font-size:clamp(9px,2.4vw,11px);font-weight:800;color:#e2e8f0}
@@ -48,8 +50,10 @@ html,body{margin:0;padding:8px;width:100%;min-height:100dvh;background:#07080b;c
 .iar-req-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .iar-req-head h3{margin:0;font-size:15px;font-weight:900;letter-spacing:.9px;color:#f8fafc}
 .iar-req-close{width:30px;height:30px;border-radius:50%;background:#1e222b;border:1.5px solid #cbd5e1;color:#fff;font-weight:900;cursor:pointer}
+.iar-shout-bar{display:flex;gap:6px;margin-bottom:8px}
+#iar-shout-in{flex:1;padding:8px 10px;border-radius:9px;background:#0d1016;border:1.5px solid #64748b;color:#fff;font-size:12px;outline:none}
+#iar-shout-btn{padding:8px 12px;border-radius:9px;background:linear-gradient(180deg,#334155,#12151c);border:1.5px solid #fde047;color:#fde047;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}
 #iar-req-search{width:100%;padding:9px 12px;border-radius:10px;background:#0d1016;border:1.5px solid #64748b;color:#fff;font-size:13px;margin-bottom:8px;outline:none}
-#iar-req-search:focus{border-color:#e2e8f0}
 #iar-req-status{font-size:11.5px;font-weight:800;color:#fde047;min-height:16px;margin-bottom:6px;text-align:center}
 .iar-req-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:2px}
 .iar-req-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.3);border-radius:10px;padding:7px 9px}
@@ -59,6 +63,7 @@ html,body{margin:0;padding:8px;width:100%;min-height:100dvh;background:#07080b;c
 .iar-req-send{padding:6px 11px;border-radius:8px;background:linear-gradient(180deg,#2c323f,#12151c);border:1px solid #cbd5e1;color:#fff;font-size:10px;font-weight:900;letter-spacing:.6px;cursor:pointer;flex-shrink:0}
 .iar-req-send:disabled{opacity:.45;cursor:default}
 @keyframes iarDotPulse{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes iarNpMarquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 </style>
 </head>
 <body>
@@ -69,6 +74,7 @@ html,body{margin:0;padding:8px;width:100%;min-height:100dvh;background:#07080b;c
 <div id="iar-np-title" class="iar-np-title">Connecting...</div>
 <div id="iar-np-artist" class="iar-np-artist">Independent Artist Radio</div>
 <canvas id="iar-wave-cv" width="220" height="24"></canvas>
+<div class="iar-np-ticker"><span id="iar-np-tick-txt">👑 VOTE FOR ARTIST OF THE MONTH • TAP ♪ TO REQUEST A TRACK OR DROP A SHOUTOUT • #IARLIVE</span></div>
 </div>
 <img id="iar-np-art" class="iar-overlay-art" src="iar-logo.png" alt="Album Cover">
 <div class="iar-overlay-controls">
@@ -115,12 +121,16 @@ html,body{margin:0;padding:8px;width:100%;min-height:100dvh;background:#07080b;c
 <div id="iar-req-modal" class="iar-req-modal" aria-hidden="true">
 <div class="iar-req-card">
 <div class="iar-req-head">
-<h3>🎵 REQUEST A TRACK</h3>
+<h3>🎵 REQUEST OR SHOUTOUT</h3>
 <button id="iar-req-close" class="iar-req-close" type="button">✕</button>
+</div>
+<div class="iar-shout-bar">
+<input id="iar-shout-in" type="text" maxlength="85" placeholder="Drop a live on-air shoutout...">
+<button id="iar-shout-btn" type="button">💬 POST</button>
 </div>
 <input id="iar-req-search" type="search" placeholder="Search artist or song title...">
 <div id="iar-req-status"></div>
-<div id="iar-req-list" class="iar-req-list">Loading playable tracks...</div>
+<div id="iar-req-list" class="iar-req-list">Searching station library...</div>
 </div>
 </div>
 <script>
@@ -150,10 +160,8 @@ var barsCount=22,vals=new Array(barsCount).fill(3);
 
 function miniBolt(x1,y1,x2,y2,disp){
 if(disp<2.5){wx.beginPath();wx.moveTo(x1,y1);wx.lineTo(x2,y2);wx.stroke();return;}
-var mx=(x1+x2)/2+(Math.random()-0.5)*disp;
-var my=(y1+y2)/2+(Math.random()-0.5)*disp;
-miniBolt(x1,y1,mx,my,disp/2);
-miniBolt(mx,my,x2,y2,disp/2);
+var mx=(x1+x2)/2+(Math.random()-0.5)*disp,my=(y1+y2)/2+(Math.random()-0.5)*disp;
+miniBolt(x1,y1,mx,my,disp/2);miniBolt(mx,my,x2,y2,disp/2);
 }
 
 function drawWave(){
@@ -161,20 +169,11 @@ wt+=0.065;waveKick*=0.88;
 var ww=wc.width,wh=wc.height,playing=!audio.paused;
 wx.clearRect(0,0,ww,wh);
 var beat=playing?Math.pow(Math.max(0,Math.sin(wt*1.7)),4):0;
-if(playing&&(beat>0.72||waveKick>0.35)){
-var glow=wx.createRadialGradient(ww*0.5,wh*0.65,4,ww*0.5,wh*0.65,ww*0.52);
-glow.addColorStop(0,"rgba(255,255,255,"+(0.22+waveKick*0.25)+")");
-glow.addColorStop(0.55,"rgba(148,163,184,0.1)");
-glow.addColorStop(1,"rgba(0,0,0,0)");
-wx.fillStyle=glow;wx.fillRect(0,0,ww,wh);
-}
 var gap=3.5,bw=(ww-(barsCount-1)*gap)/barsCount;
 for(var i=0;i<barsCount;i++){
 var norm=i/(barsCount-1),centerBoost=1-Math.abs(norm-0.5)*1.1,target=3;
-if(playing){
-var w1=Math.sin(wt*2.3-i*0.48),w2=Math.cos(wt*3.6+i*0.33);
-target=3.5+(Math.abs(w1*0.6+w2*0.4)*12+beat*6+waveKick*8)*Math.max(0.45,centerBoost);
-}else{target=3+waveKick*8*Math.max(0.45,centerBoost);}
+if(playing){var w1=Math.sin(wt*2.3-i*0.48),w2=Math.cos(wt*3.6+i*0.33);target=3.5+(Math.abs(w1*0.6+w2*0.4)*12+beat*6+waveKick*8)*Math.max(0.45,centerBoost);}
+else{target=3+waveKick*8*Math.max(0.45,centerBoost);}
 vals[i]+=(target-vals[i])*0.3;
 var bh=Math.min(wh-3,Math.max(3,vals[i])),bx=i*(bw+gap),by=wh-bh-1;
 var bGrad=wx.createLinearGradient(0,by,0,wh);
@@ -184,8 +183,7 @@ wx.beginPath();if(wx.roundRect)wx.roundRect(bx,by,bw,bh,2);else wx.rect(bx,by,bw
 }
 if(playing&&(beat>0.82&&Math.random()<0.45||waveKick>0.5)){
 wx.save();wx.strokeStyle="rgba(255,255,255,0.9)";wx.lineWidth=1.4;wx.shadowColor="#ffffff";wx.shadowBlur=10;
-var sx=Math.random()*(ww*0.35),ex=ww*0.65+Math.random()*(ww*0.35);
-miniBolt(sx,wh*0.45,ex,wh*0.45,12);wx.restore();
+miniBolt(Math.random()*(ww*0.35),wh*0.45,ww*0.65+Math.random()*(ww*0.35),wh*0.45,12);wx.restore();
 }
 requestAnimationFrame(drawWave);
 }
@@ -248,15 +246,9 @@ reqList.innerHTML='<div style="text-align:center;color:#94a3b8;font-size:12px;pa
 try{
 var url=REQ_LIST_URL+"?per_page=100"+(q?("&searchPhrase="+encodeURIComponent(q)):"");
 var res=await fetch(url,{cache:"no-store"});
-if(res.ok){
-var data=await res.json();
-drawReqRows(Array.isArray(data)?data:(data.rows||[]));
-}else{
-reqList.innerHTML='<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px">Song requests are currently paused.</div>';
-}
-}catch(e){
-reqList.innerHTML='<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px">Unable to load track list.</div>';
-}
+if(res.ok){var data=await res.json();drawReqRows(Array.isArray(data)?data:(data.rows||[]));}
+else{reqList.innerHTML='<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px">Song requests are currently paused.</div>';}
+}catch(e){reqList.innerHTML='<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px">Unable to load track list.</div>';}
 }
 
 reqList.addEventListener("click",async function(e){
@@ -272,18 +264,35 @@ else{reqStatus.textContent=data.message||"⏳ Please wait a few minutes before r
 }catch(err){reqStatus.textContent="⚠ Could not send request right now.";btn.disabled=false;btn.textContent="REQUEST";}
 });
 
-reqSearch.addEventListener("input",function(){
-var val=this.value.trim();
-clearTimeout(reqTimer);
-reqTimer=setTimeout(function(){loadReqCatalog(val);},300);
-});
-
-document.getElementById("iar-req-open").addEventListener("click",function(){
-reqModal.classList.add("open");reqStatus.textContent="";reqSearch.value="";
-loadReqCatalog("");
-});
+reqSearch.addEventListener("input",function(){var val=this.value.trim();clearTimeout(reqTimer);reqTimer=setTimeout(function(){loadReqCatalog(val);},300);});
+document.getElementById("iar-req-open").addEventListener("click",function(){reqModal.classList.add("open");reqStatus.textContent="";reqSearch.value="";loadReqCatalog("");});
 document.getElementById("iar-req-close").addEventListener("click",function(){reqModal.classList.remove("open");});
 reqModal.addEventListener("click",function(e){if(e.target===reqModal)reqModal.classList.remove("open");});
+
+async function syncTicker(){
+var parts=[];
+try{
+var r1=await fetch(SUPABASE_URL+"/rest/v1/iar_track_fire?select=track_key",{cache:"no-store",headers:{apikey:SUPABASE_KEY}});
+if(r1.ok){var rows=await r1.json();if(Array.isArray(rows)&&rows.length){var c={};rows.forEach(function(x){if(x.track_key)c[x.track_key]=(c[x.track_key]||0)+1;});var top=Object.keys(c).sort(function(a,b){return c[b]-c[a];})[0];if(top){var p=top.split("::");parts.push("👑 #1 LEADER: "+(p[1]||"")+" - "+(p[0]||"")+" (🔥 "+c[top]+")");}}}
+var r2=await fetch(SUPABASE_URL+"/rest/v1/iar_shoutouts?select=message&order=created_at.desc&limit=5",{cache:"no-store",headers:{apikey:SUPABASE_KEY}});
+if(r2.ok){var srows=await r2.json();if(Array.isArray(srows))srows.forEach(function(s){if(s.message)parts.push("💬 "+s.message.toUpperCase());});}
+}catch(e){}
+parts.push("🎵 TAP ♪ TO REQUEST A TRACK OR DROP A SHOUTOUT • #IARLIVE");
+var el=document.getElementById("iar-np-tick-txt");
+if(el)el.textContent=parts.join("   •   ");
+}
+var sBtn=document.getElementById("iar-shout-btn"),sIn=document.getElementById("iar-shout-in");
+if(sBtn&&sIn){sBtn.addEventListener("click",async function(){
+var msg=(sIn.value||"").trim();if(msg.length<2)return;
+sBtn.disabled=true;sBtn.textContent="...";
+try{
+var res=await fetch(SUPABASE_URL+"/rest/v1/iar_shoutouts",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({message:msg})});
+if(res.ok){sIn.value="";reqStatus.textContent="✔ Shoutout posted to the live on-air ticker!";syncTicker();}
+}catch(e){}
+sBtn.disabled=false;sBtn.textContent="💬 POST";
+});}
+syncTicker();setInterval(syncTicker,30000);
+
 async function pollAzuraCast(){
 for(var i=0;i<API_URLS.length;i++){
 try{
@@ -294,14 +303,6 @@ var song=data.now_playing.song;
 document.getElementById("iar-np-title").textContent=song.title||"Live Broadcast";
 document.getElementById("iar-np-artist").textContent=song.artist||"Independent Artist Radio";
 if(song.art)document.getElementById("iar-np-art").src=song.art;
-if("mediaSession" in navigator&&song){
-navigator.mediaSession.metadata=new MediaMetadata({
-title:song.title||"Independent Artist Radio",
-artist:song.artist||"Independent Artist Radio",
-album:song.album||"Independent Artist Radio",
-artwork:song.art?[{src:song.art,sizes:"512x512",type:"image/png"}]:[]
-});
-}
 var key=(song.title||"").trim()+"::"+(song.artist||"").trim();
 if(key!==activeTrackKey){activeTrackKey=key;fireReact.classList.remove("voted");fireTotal.textContent="0";fetchFires(activeTrackKey);}
 else if(activeTrackKey){fetchFires(activeTrackKey);}
@@ -312,7 +313,7 @@ return;
 }
 }
 
-document.getElementById("iar-share-hotspot").addEventListener("click",async function(){var toast=document.getElementById("iar-share-toast"),t=(document.getElementById("iar-np-title").textContent||"").trim(),a=(document.getElementById("iar-np-artist").textContent||"").trim(),msg=(t&&t!=="Connecting...")?("🔥 Listening to \""+t+"\" by "+a+" live on Independent Artist Radio! #iarlive"):"🔥 Listen live to Independent Artist Radio! #iarlive";if(navigator.share){navigator.share({title:"Independent Artist Radio",text:msg,url:window.location.href});}else{await navigator.clipboard.writeText(msg+" "+window.location.href);toast.textContent="✔ COPIED!";setTimeout(function(){toast.textContent="";},2000);}});
+document.getElementById("iar-share-hotspot").addEventListener("click",async function(){var toast=document.getElementById("iar-share-toast"),t=(document.getElementById("iar-np-title").textContent||"").trim(),a=(document.getElementById("iar-np-artist").textContent||"").trim(),msg=(t&&t!=="Connecting...")?("🔥 Listening to '"+t+"' by "+a+" live on Independent Artist Radio! #iarlive"):"🔥 Listen live to Independent Artist Radio! #iarlive";if(navigator.share){navigator.share({title:"Independent Artist Radio",text:msg,url:window.location.href});}else{await navigator.clipboard.writeText(msg+" "+window.location.href);toast.textContent="✔ COPIED!";setTimeout(function(){toast.textContent="";},2000);}});
 
 var deferredPrompt,installBtn=document.getElementById("iar-install-btn");
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredPrompt=e;installBtn.style.display="inline-block";});
