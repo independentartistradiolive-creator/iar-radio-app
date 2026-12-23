@@ -233,26 +233,35 @@ await fetch(SUPABASE_URL+"/rest/v1/iar_track_fire",{method:"POST",headers:{apike
 fetchFires(activeTrackKey);
 }catch(e){}
 });
-var reqModal=document.getElementById("iar-req-modal"),reqList=document.getElementById("iar-req-list"),reqSearch=document.getElementById("iar-req-search"),reqStatus=document.getElementById("iar-req-status"),allReqSongs=[];
+var reqModal=document.getElementById("iar-req-modal"),reqList=document.getElementById("iar-req-list"),reqSearch=document.getElementById("iar-req-search"),reqStatus=document.getElementById("iar-req-status"),reqTimer=null;
 
-function renderReqList(filter){
-var q=(filter||"").trim().toLowerCase();
-var filtered=allReqSongs.filter(function(item){
-var s=item.song||{};
-return !q||(s.title||"").toLowerCase().indexOf(q)!==-1||(s.artist||"").toLowerCase().indexOf(q)!==-1;
-});
-if(!filtered.length){reqList.innerHTML='<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px">No matching tracks found.</div>';return;}
-reqList.innerHTML=filtered.slice(0,40).map(function(item){
+function drawReqRows(items){
+if(!Array.isArray(items)||!items.length){reqList.innerHTML='<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px">No matching tracks found.</div>';return;}
+reqList.innerHTML=items.slice(0,80).map(function(item){
 var s=item.song||{};
 return'<div class="iar-req-item"><div class="iar-req-item-info"><div class="iar-req-item-t">'+(s.title||"Track").replace(/</g,"&lt;")+'</div><div class="iar-req-item-a">'+(s.artist||"Artist").replace(/</g,"&lt;")+'</div></div><button class="iar-req-send" type="button" data-url="'+(item.request_url||"")+'">REQUEST</button></div>';
 }).join("");
 }
 
+async function loadReqCatalog(q){
+reqList.innerHTML='<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px">Searching station library...</div>';
+try{
+var url=REQ_LIST_URL+"?per_page=100"+(q?("&searchPhrase="+encodeURIComponent(q)):"");
+var res=await fetch(url,{cache:"no-store"});
+if(res.ok){
+var data=await res.json();
+drawReqRows(Array.isArray(data)?data:(data.rows||[]));
+}else{
+reqList.innerHTML='<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px">Song requests are currently paused.</div>';
+}
+}catch(e){
+reqList.innerHTML='<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px">Unable to load track list.</div>';
+}
+}
+
 reqList.addEventListener("click",async function(e){
-var btn=e.target.closest(".iar-req-send");
-if(!btn||btn.disabled)return;
-var url=btn.getAttribute("data-url");
-if(!url)return;
+var btn=e.target.closest(".iar-req-send");if(!btn||btn.disabled)return;
+var url=btn.getAttribute("data-url");if(!url)return;
 btn.disabled=true;btn.textContent="SENDING...";
 try{
 var fullUrl=url.indexOf("http")===0?url:(YS+url);
@@ -263,21 +272,18 @@ else{reqStatus.textContent=data.message||"⏳ Please wait a few minutes before r
 }catch(err){reqStatus.textContent="⚠ Could not send request right now.";btn.disabled=false;btn.textContent="REQUEST";}
 });
 
-reqSearch.addEventListener("input",function(){renderReqList(this.value);});
-
-document.getElementById("iar-req-open").addEventListener("click",async function(){
-reqModal.classList.add("open");reqStatus.textContent="";
-if(allReqSongs.length)return;
-try{
-var res=await fetch(REQ_LIST_URL,{cache:"no-store"});
-if(res.ok){allReqSongs=await res.json();renderReqList("");}
-else{reqList.innerHTML='<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px">Song requests are currently paused.</div>';}
-}catch(e){reqList.innerHTML='<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px">Unable to load track list.</div>';}
+reqSearch.addEventListener("input",function(){
+var val=this.value.trim();
+clearTimeout(reqTimer);
+reqTimer=setTimeout(function(){loadReqCatalog(val);},300);
 });
 
+document.getElementById("iar-req-open").addEventListener("click",function(){
+reqModal.classList.add("open");reqStatus.textContent="";reqSearch.value="";
+loadReqCatalog("");
+});
 document.getElementById("iar-req-close").addEventListener("click",function(){reqModal.classList.remove("open");});
 reqModal.addEventListener("click",function(e){if(e.target===reqModal)reqModal.classList.remove("open");});
-
 async function pollAzuraCast(){
 for(var i=0;i<API_URLS.length;i++){
 try{
