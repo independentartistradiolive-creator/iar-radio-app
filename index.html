@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" href="iar-logo.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;min-height:100vh;background:#07080b;color:#fff;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.iar-app-wrap{width:100%;max-width:440px;padding:12px 10px 20px;display:flex;flex-direction:column;align-items:center}
+html,body{margin:0;padding:0;width:100%;min-height:100vh;background:#07080b;color:#fff;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+.iar-app-wrap{width:100%;max-width:440px;margin:0 auto;padding:12px 10px 24px;display:flex;flex-direction:column;align-items:center}
 #iar-skin-deck{position:relative;width:100%;aspect-ratio:944/1280;margin:0 auto;background-color:#0b0c10;background-image:url('iar-player-shell.jpg');background-size:100% 100%;background-repeat:no-repeat;border-radius:18px;overflow:hidden;box-shadow:0 12px 35px rgba(0,0,0,.95)}
 .iar-overlay-art{position:absolute;top:28.4%;left:11.4%;width:31.8%;aspect-ratio:1/1;border-radius:12px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.8)}
-.iar-overlay-np{position:absolute;top:28.2%;left:46.5%;right:11%;display:flex;flex-direction:column;align-items:flex-start}
+.iar-overlay-np{position:absolute;top:28.2%;left:46.5%;right:11%;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden}
 .iar-live-pill{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;background:linear-gradient(90deg,#1e222b,#0f1117);border:1px solid #cbd5e1;padding:2px 9px;border-radius:12px;font-size:clamp(8px,2.2vw,10px);font-weight:800;letter-spacing:.7px;color:#f8fafc;box-shadow:0 0 10px rgba(148,163,184,.35)}
 .iar-dot{width:6px;height:6px;border-radius:50%;background:#ef4444;animation:iarDotPulse 1.1s infinite}
 .iar-np-sub{font-size:clamp(8px,2.1vw,10px);font-weight:800;color:#cbd5e1;letter-spacing:.8px;margin-top:4px}
@@ -45,12 +45,12 @@ html,body{margin:0;padding:0;min-height:100vh;background:#07080b;color:#fff;font
 .iar-fire-meta small{font-size:6px;font-weight:800;color:#cbd5e1}
 .iar-req-trigger{width:36px;height:36px;border-radius:10px;background:radial-gradient(circle at 35% 25%,#475569 0%,#1a1e26 55%,#090b0f 100%);border:1.5px solid #e2e8f0;color:#f8fafc;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1.5px 2px rgba(255,255,255,.45),inset 0 -2px 4px rgba(0,0,0,.9),0 0 12px rgba(148,163,184,.38),0 4px 10px rgba(0,0,0,.85);transition:transform .12s ease}
 .iar-req-trigger:active{transform:scale(.94)}
-.iar-overlay-history{position:absolute;top:70.5%;left:11.5%;right:11.5%;height:16.5%;display:flex;flex-direction:column;justify-content:center;gap:5px}
-.iar-hist-row{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,rgba(148,163,184,.14),rgba(10,12,18,.88));border:1px solid rgba(148,163,184,.35);border-radius:8px;padding:4px 7px}
-.iar-hist-row img{width:28px;height:28px;border-radius:5px;object-fit:cover}
-.iar-hist-info{min-width:0}
+.iar-overlay-history{position:absolute;top:70.5%;left:11.5%;right:11.5%;height:16.5%;display:flex;flex-direction:column;justify-content:center;gap:5px;overflow:hidden}
+.iar-hist-row{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,rgba(148,163,184,.14),rgba(10,12,18,.88));border:1px solid rgba(148,163,184,.35);border-radius:8px;padding:4px 7px;min-width:0}
+.iar-hist-row img{width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0}
+.iar-hist-info{min-width:0;flex:1}
 .iar-hist-t{font-size:clamp(10px,2.7vw,12px);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.iar-hist-a{font-size:clamp(8.5px,2.2vw,10px);color:#94a3b8}
+.iar-hist-a{font-size:clamp(8.5px,2.2vw,10px);color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iar-overlay-share{position:absolute;bottom:4.5%;left:26%;width:48%;height:6.2%;background:transparent;border:none;border-radius:20px;cursor:pointer;color:#e2e8f0;font-size:11px;font-weight:800}
 .iar-req-modal{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);z-index:999999;display:none;align-items:center;justify-content:center;padding:14px}
 .iar-req-modal.open{display:flex}
