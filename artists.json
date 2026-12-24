@@ -188,6 +188,78 @@
     "button_label": "🎧 Estelle V",
     "sort_order": 21
   },
+    {
+    "name": "Soliloquy Slq",
+    "bio": "South African rapper, singer, songwriter & music producer from Johannesburg South. Been in music since 2006 and still pushing as my journey pushes me.",
+    "image": "Soliloquy Slq.jpg",
+    "spotify_id": "5I8m1fve1RddPBlHxqOdyj",
+    "button_label": "🎧 Soliloquy Slq",
+    "sort_order": 22
+  },
+  {
+    "name": "Amber Techel",
+    "bio": "Amber Techel is a multi-genre singer/songwriter/musician. Her latest album Life Hits 4 The Heart features 11 songs that expand across many areas of life. Amber continues to make music and has more albums on the way. Amber is an active model, actress, filmmaker, and artist and is the owner of Amber Techel’s Arts, Talents, & Entertainment LLC.",
+    "image": "Amber Techel.png",
+    "spotify_id": "3l9kV7NJ1EYZlWSPm6cXtA",
+    "button_label": "🎧 Amber Techel",
+    "sort_order": 23
+  },
+  {
+    "name": "Leah Shellz",
+    "bio": "Mountain dwelling starseed hippie that loves to sing.",
+    "image": "Leah Shellz.jpg",
+    "spotify_track_id": "4vIqBqauF6POwX2M9hLMxT",
+    "button_label": "🎧 Leah Shellz",
+    "sort_order": 24
+  },
+  {
+    "name": "Fly Boy Ripley",
+    "bio": "Fly Boy Ripley is an independent hip-hop and pop artist who has been making music since 2015.",
+    "image": "Flyboyripley.jpeg",
+    "spotify_id": "5PFXEkPJZzih0Fmm0oikdF",
+    "button_label": "🎧 Fly Boy Ripley",
+    "sort_order": 25
+  },
+  {
+    "name": "Buzz Hummer",
+    "bio": "Buzz Hummer is a musician based in Kingston, Ontario. Buzz specializes in fresh, acoustic renditions of familiar folk, blues and classic rock favourites.",
+    "image": "Buzz Hummer.jpg",
+    "spotify_id": "5DsKtg4oY44P9OOepZLvbY",
+    "button_label": "🎧 Buzz Hummer",
+    "sort_order": 26
+  },
+  {
+    "name": "JBM",
+    "bio": "JBM started music in his early years making beats on his PC. In his teens, he became part of the Caribbean hip-hop trio Island All Stars out of Grenada with two mixtapes under their belt.",
+    "image": "JBM.png",
+    "youtube_url": "https://youtube.com",
+    "button_label": "▶ JBM",
+    "sort_order": 27
+  },
+  {
+    "name": "Josh Gittens",
+    "bio": "Josh Gittens is a Christian Songwriter, Recording Artist, and Producer from Central Virginia. His songs feature messages of hope in the most dire circumstances.",
+    "image": "Josh Gittens.jpeg",
+    "spotify_id": "4LaL5pjna9XoYqkiTWz6IH",
+    "button_label": "🎧 Josh Gittens",
+    "sort_order": 28
+  },
+  {
+    "name": "BARBAZUL",
+    "bio": "After all these years away, BARBAZUL returns—from mentoring the 90's band LOVEDSTONE and creating the indie pop-rock project ELECTRICAL SUNSET to stepping onto a new stage with fresh tracks leading up to the upcoming EP TRUE STORIES (2027), starting with the new alternative pop single FRIENDS.",
+    "image": "BARBAZUL.jpeg",
+    "spotify_id": "5X2j53OwE48krTowFjnhRU",
+    "button_label": "🎧 BARBAZUL",
+    "sort_order": 29
+  },
+  {
+    "name": "EliRasta",
+    "bio": "EliRasta is a clean conscious Hip Hop/Rap artist from Fajardo, Puerto Rico, based in Buffalo, NY.",
+    "image": "EliRasta.jpg",
+    "spotify_id": "7jLQ4w5jcBYkU8vy6202QX",
+    "button_label": "🎧 EliRasta",
+    "sort_order": 30
+  },
   {
     "name": "The Unseen303",
     "tagline": "Two Voices. One Sound.",
