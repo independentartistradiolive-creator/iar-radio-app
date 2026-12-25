@@ -260,6 +260,22 @@
     "button_label": "🎧 EliRasta",
     "sort_order": 30
   },
+    {
+    "name": "Oscar Avila",
+    "bio": "Oscar Avila is a pianist and composer from Spain who blends the delicacy of the piano with musical poetry. Inspired by neoclassical, romantic, and minimalist styles, his pieces convey deep emotions through evocative melodies and simple harmonies.",
+    "image": "Oscar Avila.jpeg",
+    "spotify_id": "0KFpvKBU0arBVxyxUI2Us5",
+    "button_label": "🎧 Oscar Avila",
+    "sort_order": 31
+  },
+  {
+    "name": "FRAVNCO",
+    "bio": "FRAVNCO is an indie-pop artist and songwriter creating honest, genre-blending music shaped by real-life experiences. Combining modern pop with atmospheric production and heartfelt storytelling, his songs explore love, heartbreak, identity, faith, and the moments that define us.",
+    "image": "FRAVNCO - Kiss Me Twice.png",
+    "spotify_id": "54xHUlPnEb4Ubqfv6jDx36",
+    "button_label": "🎧 FRAVNCO",
+    "sort_order": 32
+  },
   {
     "name": "The Unseen303",
     "tagline": "Two Voices. One Sound.",
