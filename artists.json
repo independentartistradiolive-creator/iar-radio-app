@@ -232,7 +232,7 @@
     "name": "JBM",
     "bio": "JBM started music in his early years making beats on his PC. In his teens, he became part of the Caribbean hip-hop trio Island All Stars out of Grenada with two mixtapes under their belt.",
     "image": "JBM.png",
-    "youtube_url": "https://youtube.com/@jbm_lift_off?si=SOjVq-LY4vxTIpmR",
+    "youtube_handle": "@jbm_lift_off",
     "button_label": "▶ JBM",
     "sort_order": 27
   },
@@ -344,7 +344,7 @@
     "name": "Joel Kenny",
     "bio": "Joel Kenny is a French-speaking independent singer-songwriter blending pop, rap, reggaeton, afropop, and gospel — featured with his single \"Mes Rêves.\"",
     "image": "Joel Kenny.jpg",
-    "youtube_url": "https://youtube.com/@joelkenny0?si=7YBP26rwc9lYbDaZ",
+    "youtube_handle": "@joelkenny0",
     "button_label": "🎧 Joel Kenny",
     "sort_order": 41
   },
