@@ -11,10 +11,11 @@
 <link rel="icon" type="image/png" href="iar-logo.png">
 <link rel="apple-touch-icon" href="iar-logo.png">
 <link rel="preload" as="image" href="iar-player-shell.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="hotline-frame.jpg">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
- html,body{margin:0;padding:0;width:100%;min-height:100vh;background:#07080b;color:#fff;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;justify-content:center;overflow-x:hidden}
-.iar-app-wrap{width:100%;max-width:440px;margin:0 auto;padding:12px 10px 24px;display:flex;flex-direction:column;align-items:center}
+html,body{margin:0;padding:0;width:100%;min-height:100vh;background:#07080b;color:#fff;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;justify-content:center;overflow-x:hidden}
+.iar-app-wrap{width:100%;max-width:440px;margin:0 auto;padding:10px 10px 16px;display:flex;flex-direction:column;align-items:center}
 #iar-skin-deck{position:relative;width:100%;aspect-ratio:944/1280;margin:0 auto;background-color:#0b0c10;background-image:url('iar-player-shell.jpg');background-size:100% 100%;background-repeat:no-repeat;border-radius:18px;overflow:hidden;box-shadow:0 12px 35px rgba(0,0,0,.95)}
 .iar-overlay-art{position:absolute;top:28.4%;left:11.4%;width:31.8%;aspect-ratio:1/1;border-radius:12px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.8)}
 .iar-overlay-np{position:absolute;top:28.2%;left:46.5%;right:11%;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden}
@@ -68,8 +69,17 @@
 .iar-req-item-a{font-size:10.5px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iar-req-send{padding:6px 11px;border-radius:8px;background:linear-gradient(180deg,#2c323f,#12151c);border:1px solid #cbd5e1;color:#fff;font-size:10px;font-weight:900;letter-spacing:.6px;cursor:pointer;flex-shrink:0}
 .iar-req-send:disabled{opacity:.45;cursor:default}
-.iar-app-links{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center}
-.iar-app-pill{padding:10px 18px;border-radius:999px;background:linear-gradient(180deg,#252a34,#0b0d12);border:1.5px solid #cbd5e1;color:#f8fafc;font-size:11px;font-weight:900;letter-spacing:.9px;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.9)}
+.iar-app-links{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;margin-top:10px}
+.iar-pill-row{display:flex;gap:8px;justify-content:center;width:100%}
+.iar-app-pill{flex:1;padding:10px 10px;border-radius:999px;background:linear-gradient(180deg,#252a34,#0b0d12);border:1.5px solid #cbd5e1;color:#f8fafc;font-size:clamp(9.5px,2.6vw,11px);font-weight:900;letter-spacing:.6px;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.9);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.iar-hotline-box{position:relative;width:100%;aspect-ratio:2.3/1;background-color:#07080b;background-image:url('hotline-frame.jpg');background-size:100% 100%;background-repeat:no-repeat;display:flex;align-items:center;justify-content:center;padding:12% 11%;text-decoration:none;cursor:pointer;transition:transform .12s ease}
+.iar-hotline-box:active{transform:scale(.98)}
+.iar-hotline-inner{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.iar-phone-neon{width:34px;height:34px;flex-shrink:0;animation:iarNeonFlicker 3.2s infinite}
+.iar-hotline-copy{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;flex:1}
+#iar-hotline-msg{font-size:clamp(9px,2.5vw,10.5px);font-weight:900;letter-spacing:.7px;line-height:1.2;color:#f8fafc;text-shadow:0 0 8px rgba(125,211,252,.75);min-height:24px;display:flex;align-items:center;justify-content:center;transition:opacity .35s ease}
+.iar-hotline-num{font-size:clamp(17px,4.8vw,21px);font-weight:900;letter-spacing:1.4px;line-height:1.1;margin-top:2px;background:linear-gradient(90deg,#ffbe3b 0%,#ffffff 50%,#7dd3fc 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 8px rgba(255,158,44,.55))}
+@keyframes iarNeonFlicker{0%,19%,21%,23%,25%,54%,56%,100%{opacity:1;filter:drop-shadow(0 0 7px #ff8c00) drop-shadow(0 0 16px #ff3b00)}20%,24%,55%{opacity:.32;filter:drop-shadow(0 0 2px #ff5500)}}
 @keyframes iarDotPulse{0%,100%{opacity:1}50%{opacity:.2}}
 </style>
 </head>
@@ -120,16 +130,26 @@
 <button id="iar-share-hotspot" class="iar-overlay-share" type="button" aria-label="Share Station"><span id="iar-share-toast"></span></button>
 <audio id="iar-radio-audio" preload="none"></audio>
 </div>
-
-<div class="iar-app-links" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;margin-top:14px;">
-<button id="iar-install-btn" class="iar-app-pill" type="button" style="display:none;">📲 INSTALL IAR APP</button>
-<div style="display:flex;gap:8px;justify-content:center;width:100%;flex-wrap:wrap;">
-<a id="iar-btn-sub" class="iar-app-pill" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" fill="#cbd5e1"/><circle cx="18" cy="16" r="3" fill="#cbd5e1"/></svg> SUBMIT YOUR MUSIC</a>
-<a id="iar-btn-hub" class="iar-app-pill" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;">🌐 OFFICIAL STATION HUB</a>
+<div class="iar-app-links">
+<button id="iar-install-btn" class="iar-app-pill" type="button" style="display:none;width:100%;">📲 INSTALL IAR APP</button>
+<div class="iar-pill-row">
+<a id="iar-btn-sub" class="iar-app-pill" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" fill="#cbd5e1"/><circle cx="18" cy="16" r="3" fill="#cbd5e1"/></svg> SUBMIT YOUR MUSIC</a>
+<a id="iar-btn-18" class="iar-app-pill" href="#" target="_blank" rel="noopener" style="background:linear-gradient(180deg,#3b0a0e 0%,#0c0608 52%,#26070a 100%);border:1.5px solid #f87171;color:#fff1f2;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 18px rgba(239,68,68,.45),0 6px 18px rgba(0,0,0,.95);">🔞 WATCH IAR UNCENSORED (18+)</a>
 </div>
-<a id="iar-btn-18" class="iar-app-pill" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#3b0a0e 0%,#0c0608 52%,#26070a 100%);border:1.5px solid #f87171;color:#fff1f2;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 18px rgba(239,68,68,.45),0 6px 18px rgba(0,0,0,.95);">🔞 WATCH IAR UNCENSORED (18+)</a>
+<a class="iar-hotline-box" href="sms:+16513173966" aria-label="Text or call 651-317-3966 to vote or leave a voicemail shoutout">
+<div class="iar-hotline-inner">
+<svg class="iar-phone-neon" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+<path d="M14.05 2a9 9 0 0 1 8 7.94" stroke="#7dd3fc"/>
+<path d="M14.05 6A5 5 0 0 1 18 10" stroke="#7dd3fc"/>
+</svg>
+<div class="iar-hotline-copy">
+<div id="iar-hotline-msg">TEXT &amp; VOTE YOUR FAVORITE ARTIST HERE</div>
+<div class="iar-hotline-num">651-317-3966</div>
 </div>
-
+</div>
+</a>
+</div>
 <div id="iar-req-modal" class="iar-req-modal" aria-hidden="true">
 <div class="iar-req-card">
 <div class="iar-req-head">
@@ -143,6 +163,7 @@
 <input id="iar-req-search" type="search" placeholder="Search artist or song title...">
 <div id="iar-req-status"></div>
 <div id="iar-req-list" class="iar-req-list">Loading playable tracks...</div>
+</div>
 </div>
 </div>
 <script>
@@ -300,6 +321,9 @@ sBtn.disabled=false;sBtn.textContent="💬 POST";
 });}
 syncTicker();setInterval(syncTicker,30000);
 
+var hMsgs=["TEXT & VOTE YOUR FAVORITE ARTIST HERE","DROP A VOICEMAIL TO SHOUT OUT YOUR FAVORITE ARTIST ON AIR"],hIdx=0,hEl=document.getElementById("iar-hotline-msg");
+if(hEl){setInterval(function(){hEl.style.opacity="0";setTimeout(function(){hIdx=(hIdx+1)%hMsgs.length;hEl.textContent=hMsgs[hIdx];hEl.style.opacity="1";},350);},3800);}
+
 function setMarqueeText(el,txt){
 if(!el)return;
 var cur=el.firstChild?el.firstChild.textContent:"";
@@ -336,7 +360,6 @@ return;
 }
 var C=String.fromCharCode(99,97,114,114,100,46,99,111),T=String.fromCharCode(116,97,108,108,121,46,115,111);
 document.getElementById("iar-btn-sub").href=H+T+"/r/q5GkGG";
-document.getElementById("iar-btn-hub").href=H+"independentartistradio."+C+"/";
 document.getElementById("iar-btn-18").href=H+"iaruncensored."+C+"/";
 
 document.getElementById("iar-share-hotspot").addEventListener("click",async function(){var toast=document.getElementById("iar-share-toast"),t=(document.getElementById("iar-np-title").textContent||"").trim(),a=(document.getElementById("iar-np-artist").textContent||"").trim(),msg=(t&&t!=="Connecting...")?("🔥 Listening to '"+t+"' by "+a+" live on Independent Artist Radio! #iarlive"):"🔥 Listen live to Independent Artist Radio! #iarlive";if(navigator.share){navigator.share({title:"Independent Artist Radio",text:msg,url:window.location.href});}else{await navigator.clipboard.writeText(msg+" "+window.location.href);toast.textContent="✔ COPIED!";setTimeout(function(){toast.textContent="";},2000);}});
