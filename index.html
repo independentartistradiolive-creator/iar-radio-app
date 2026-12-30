@@ -72,13 +72,13 @@ html,body{margin:0;padding:0;width:100%;min-height:100vh;background:#07080b;colo
 .iar-app-links{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;margin-top:10px}
 .iar-pill-row{display:flex;gap:8px;justify-content:center;width:100%}
 .iar-app-pill{flex:1;padding:10px 10px;border-radius:999px;background:linear-gradient(180deg,#252a34,#0b0d12);border:1.5px solid #cbd5e1;color:#f8fafc;font-size:clamp(9.5px,2.6vw,11px);font-weight:900;letter-spacing:.6px;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.9);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
-.iar-hotline-box{position:relative;width:100%;aspect-ratio:1.9/1;margin-top:-24px;mix-blend-mode:lighten;background-color:transparent;background-image:url('hotline-frame.jpg');background-size:100% 100%;background-repeat:no-repeat;display:flex;align-items:center;justify-content:center;padding:14% 14% 14% 9%;text-decoration:none;cursor:pointer;transition:transform .12s ease}
+.iar-hotline-box{position:relative;width:100%;aspect-ratio:1.9/1;margin-top:-24px;mix-blend-mode:lighten;background-color:transparent;background-image:url('hotline-frame.jpg');background-size:100% 100%;background-repeat:no-repeat;display:flex;align-items:center;justify-content:center;padding:14% 12%;text-decoration:none;cursor:pointer;transition:transform .12s ease}
 .iar-hotline-box:active{transform:scale(.98)}
-.iar-hotline-inner{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
-.iar-phone-neon{width:32px;height:32px;flex-shrink:0;animation:iarNeonFlicker 3.2s infinite}
-.iar-hotline-copy{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;flex:1}
+.iar-hotline-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%}
 #iar-hotline-msg{font-size:clamp(10px,2.8vw,11.5px);font-weight:900;letter-spacing:.5px;line-height:1.18;color:#f8fafc;text-shadow:0 0 8px rgba(125,211,252,.75);min-height:26px;display:flex;align-items:center;justify-content:center;transition:opacity .35s ease}
-.iar-hotline-num{font-size:clamp(19px,5.3vw,23px);font-weight:900;letter-spacing:1.4px;line-height:1.1;margin-top:2px;background:linear-gradient(90deg,#ffbe3b 0%,#ffffff 50%,#7dd3fc 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 8px rgba(255,158,44,.55))}
+.iar-hotline-num-row{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:3px}
+.iar-phone-neon{width:22px;height:22px;flex-shrink:0;animation:iarNeonFlicker 3.2s infinite}
+.iar-hotline-num{font-size:clamp(19px,5.3vw,23px);font-weight:900;letter-spacing:1.4px;line-height:1.1;background:linear-gradient(90deg,#ffbe3b 0%,#ffffff 50%,#7dd3fc 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 8px rgba(255,158,44,.55))}
 @keyframes iarNeonFlicker{0%,19%,21%,23%,25%,54%,56%,100%{opacity:1;filter:drop-shadow(0 0 7px #ff8c00) drop-shadow(0 0 16px #ff3b00)}20%,24%,55%{opacity:.32;filter:drop-shadow(0 0 2px #ff5500)}}
 @keyframes iarDotPulse{0%,100%{opacity:1}50%{opacity:.2}}
 </style>
@@ -138,13 +138,13 @@ html,body{margin:0;padding:0;width:100%;min-height:100vh;background:#07080b;colo
 </div>
 <a class="iar-hotline-box" href="sms:+16513173966" aria-label="Text or call 651-317-3966 to vote or leave a voicemail shoutout">
 <div class="iar-hotline-inner">
+<div id="iar-hotline-msg">TEXT &amp; VOTE YOUR FAVORITE ARTIST HERE</div>
+<div class="iar-hotline-num-row">
 <svg class="iar-phone-neon" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
 <path d="M14.05 2a9 9 0 0 1 8 7.94" stroke="#7dd3fc"/>
 <path d="M14.05 6A5 5 0 0 1 18 10" stroke="#7dd3fc"/>
 </svg>
-<div class="iar-hotline-copy">
-<div id="iar-hotline-msg">TEXT &amp; VOTE YOUR FAVORITE ARTIST HERE</div>
 <div class="iar-hotline-num">651-317-3966</div>
 </div>
 </div>
